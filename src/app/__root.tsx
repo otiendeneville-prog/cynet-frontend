@@ -118,8 +118,8 @@ function RootLayout() {
               <Sonner />
             </TooltipProvider>
             <FloatingWhatsApp
-              onClick={() => event.event("whatsApp_clicked", {
-                location: "site root",
+              onClick={() => event.event("whatsapp_clicked", {
+                location: "__root",
                 destination: "FloatingWhatsApp",
               })}
               phoneNumber="254792972525"
