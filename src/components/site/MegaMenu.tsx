@@ -306,6 +306,10 @@ export function MegaMenu() {
           <NavigationMenuLink asChild>
             <Link
               to="/courses"
+              onClick={() => event("courses_clicked", {
+                location: "siteHeader",
+                destinations: "/courses",
+              })}
               className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground hover:text-primary"
             >
               <Search className="h-4 w-4" /> Course Finder
