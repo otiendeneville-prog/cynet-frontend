@@ -31,6 +31,7 @@ import {
 import { cn } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-config";
 import OurServicesComponents from "./OurServices";
+import { GoogleAnalytics, useGoogleAnalytics } from "tanstack-router-ga4";
 
 type Item = {
   title: string;
@@ -275,11 +276,17 @@ function MenuGrid({
 }
 
 export function MegaMenu() {
+  const { event } = useGoogleAnalytics();
   return (
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link to="/">Home</Link>
+          <Link to="/" onClick={() =>
+            event("home_clicked", {
+              location: "siteHeader",
+              destinations: "/",
+            })
+          }>Home</Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
