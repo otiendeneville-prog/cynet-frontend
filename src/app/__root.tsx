@@ -13,6 +13,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { FloatingWhatsApp } from "@digicroz/react-floating-whatsapp";
+import { Link } from "react-router-dom";
+import { GoogleAnalytics, useGoogleAnalytics } from 'tanstack-router-ga4'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,14 +28,14 @@ export const Route = createRootRoute({
       { charSet: "UTF-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
       {
-        title: "Cynet East Africa Consultancy",
+        title: "Cynet East Africa Consultancy-Cynet East Africa Consultancy",
       },
 
 
       {
         name: "description",
         content:
-          "Empowering Professionals Through Expert Training & Consultancy",
+          "NITA-approved courses delivered in Nairobi, online, or in-house at your offices. 1,000+ professionals trained since 2020.",
       },
       { property: "og:type", content: "website" },
       {
@@ -94,12 +96,14 @@ export const Route = createRootRoute({
 });
 
 function RootLayout() {
+  const event = useGoogleAnalytics();
   return (
     <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body className="antialiased">
+        <GoogleAnalytics measurementId="G-1F9E6VWL05" />
         <ThemeProvider>
           <QueryClientProvider client={queryClient}>
             <TooltipProvider>
@@ -113,8 +117,11 @@ function RootLayout() {
               <Toaster />
               <Sonner />
             </TooltipProvider>
-
             <FloatingWhatsApp
+              onClick={() => event.event("whatsapp_clicked", {
+                location: "__root",
+                destination: "FloatingWhatsApp",
+              })}
               phoneNumber="254792972525"
               accountName="Cynet East Africa Consultancy"
               avatar="/assets/Logo-cynet.png"
