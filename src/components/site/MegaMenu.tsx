@@ -343,6 +343,11 @@ export function MegaMenu() {
                 title: "Learn the way that fits",
                 description: "On-site, virtual, classroom, or self-paced.",
                 href: "/courses",
+                onClick: () => event("courses_clicked", {
+                  location: "siteHeader",
+                  destinations: "/courses",
+                })
+
               }}
             />
           </NavigationMenuContent>
