@@ -227,7 +227,6 @@ const OurServices: Item[] = [
     href: "/our-gallery",
   },
 ];
-
 function MenuGrid({
   items,
   feature,
@@ -237,6 +236,7 @@ function MenuGrid({
     title: string; description: string; href: string; onClick?: () => void;
   };
 }) {
+  const { event } = useGoogleAnalytics();
   return (
     <div className="grid gap-3 p-4 md:w-[640px] lg:w-[760px] md:grid-cols-[1fr_1.4fr]">
       {feature && (
@@ -282,7 +282,6 @@ function MenuGrid({
 }
 
 export function MegaMenu() {
-  const { event } = useGoogleAnalytics();
   return (
     <NavigationMenu>
       <NavigationMenuList>
