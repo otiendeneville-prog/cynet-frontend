@@ -38,6 +38,8 @@ type Item = {
   description: string;
   icon: React.ComponentType<{ className?: string }>;
   href: string;
+  onClick?: () => void;
+
 };
 
 const courses: Item[] = [
@@ -46,6 +48,7 @@ const courses: Item[] = [
     description: "Lead teams with confidence and clarity.",
     icon: Users,
     href: "/Courses?category=27&q=&page=1",
+    onClick: 
   },
   {
     title: "Accounting & Finance",
