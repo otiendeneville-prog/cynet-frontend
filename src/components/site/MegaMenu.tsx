@@ -300,6 +300,11 @@ export function MegaMenu() {
                 description:
                   "Hundreds of courses across every business discipline.",
                 href: "/courses",
+                onClick: () => event("courses_clicked", {
+                  location: "courses",
+                  destinations: "/courses",
+                })
+
               }}
             />
           </NavigationMenuContent>
