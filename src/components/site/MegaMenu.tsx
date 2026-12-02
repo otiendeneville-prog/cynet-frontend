@@ -239,6 +239,7 @@ function MenuGrid({
       {feature && (
         <Link
           to={feature.href}
+          onClick={feature.onClick}
           className="relative flex h-full flex-col justify-end overflow-hidden rounded-lg bg-gradient-primary p-6 text-primary-foreground no-underline shadow-glow transition-transform hover:-translate-y-0.5"
         >
           <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_top_right,white,transparent_60%)]" />
@@ -286,7 +287,7 @@ export function MegaMenu() {
           <Link to="/" onClick={() =>
             event("home_clicked", {
               location: "siteHeader",
-              destinations: "/",
+              destination: "/",
             })
           }>Home</Link>
         </NavigationMenuItem>
