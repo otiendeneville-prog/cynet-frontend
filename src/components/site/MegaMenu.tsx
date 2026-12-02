@@ -32,6 +32,7 @@ import { cn } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-config";
 import OurServicesComponents from "./OurServices";
 import { GoogleAnalytics, useGoogleAnalytics } from "tanstack-router-ga4";
+import { SiteHeader } from "./sideHeader";
 
 type Item = {
   title: string;
@@ -48,7 +49,6 @@ const courses: Item[] = [
     description: "Lead teams with confidence and clarity.",
     icon: Users,
     href: "/Courses?category=27&q=&page=1",
-    onClick: 
   },
   {
     title: "Accounting & Finance",
