@@ -329,6 +329,12 @@ export function MegaMenu() {
                 description:
                   "Custom corporate training built around your strategy.",
                 href: "/contact",
+                onClick: () => event("organization_clicked",
+                  {
+                    location: "siteHeader",
+                    destinations: "/contact",
+                  }
+                )
               }}
             />
           </NavigationMenuContent>
