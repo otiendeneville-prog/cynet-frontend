@@ -357,6 +357,10 @@ export function MegaMenu() {
                 description:
                   "Deliver high-quality, reliable, and timely supply solutions that empower organizations to operate efficiently and focus on their core objectives..",
                 href: "/services",
+                onClick: () => event("services_clicked", {
+                  location: "sitHeader",
+                  destinations: "/services",
+                })
               }}
             />
           </NavigationMenuContent>
