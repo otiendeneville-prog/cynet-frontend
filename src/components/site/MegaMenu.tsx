@@ -230,7 +230,9 @@ function MenuGrid({
   feature,
 }: {
   items: Item[];
-  feature?: { title: string; description: string; href: string };
+  feature?: {
+    title: string; description: string; href: string; onClick?: () => void;
+  };
 }) {
   return (
     <div className="grid gap-3 p-4 md:w-[640px] lg:w-[760px] md:grid-cols-[1fr_1.4fr]">
@@ -307,7 +309,7 @@ export function MegaMenu() {
             <Link
               to="/courses"
               onClick={() => event("courses_clicked", {
-                location: "siteHeader",
+                location: "courses",
                 destinations: "/courses",
               })}
               className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground hover:text-primary"
@@ -369,6 +371,10 @@ export function MegaMenu() {
                 description:
                   "Deliver high-quality, reliable, and timely supply solutions that empower organizations to operate efficiently and focus on their core objectives..",
                 href: "/contact",
+                onClick: () => event("contact_clicked", {
+                  location: "siteHeader",
+                  destination: "/contact",
+                }),
               }}
             />
           </NavigationMenuContent>
