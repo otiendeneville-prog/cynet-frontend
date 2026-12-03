@@ -186,6 +186,7 @@ function SearchResults({ searchTerm }: { searchTerm: string }) {
 }
 
 function SearchSuggestions({ onNavigate }: { onNavigate: () => void }) {
+  const ga = useGoogleAnalytics();
   const { data: categories } = useCategories();
   const searchDropdownCategories = categories
     ?.slice(0, categoryStylePresets.length)
@@ -223,7 +224,14 @@ function SearchSuggestions({ onNavigate }: { onNavigate: () => void }) {
                 <Link
                   to="/category/$slug"
                   params={{ slug: category.slug } as any}
-                  onClick={onNavigate}
+                  onClick={() => {
+                    ga.event("search_category_clicked", {
+                      category_slug: category.slug,
+                      category_name: category.title,
+                      location: "SearchBar",
+                    });
+                    onNavigate();
+                  }}
                 >
                   <FactCard
                     icon={GraduationCapIcon}
