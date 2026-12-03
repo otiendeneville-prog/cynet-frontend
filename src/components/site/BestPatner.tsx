@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
 function BestPatner() {
+  const event = useGoogleAnalytics();
   return (
     <section
       className="bg-team-hero w-full min-h-[500px] relative"
@@ -19,6 +21,10 @@ function BestPatner() {
             <div className="flex items-center gap-3 text-sm mt-9">
               <Link
                 to="/about"
+                onClick={() => event.event("about_clicked", {
+                  location: "bestPatner",
+                  destination: "/about",
+                })}
                 className="font-medium text-2xl text-white/90 hover:text-white px-20 py-5 hover:bg-secondary border border-primary"
               >
                 Our Mission
