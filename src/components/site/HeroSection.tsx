@@ -1,8 +1,10 @@
 import { BookOpen, Calendar, Sparkles } from "lucide-react";
 import { HeroCarousel } from "./HeroCarousel";
 import { Link } from "@tanstack/react-router";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
 
 function HeroSection() {
+  const event = useGoogleAnalytics();
   const stats = [
     { value: "5000+", label: "Professionals Trained" },
     { value: "300+", label: "Training Programs" },
@@ -125,6 +127,10 @@ function HeroSection() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to={"/courses"}
+                onClick={() => event.event("View-Courses-clicked", {
+                  location: "HeroSection",
+                  destination: "/courses",
+                })}
                 className="inline-flex items-center gap-2 px-5 h-12 rounded-lg bg-primary hover:text-white hsl(194, 66%, 49%) text-black font-medium shadow-glow hover:opacity-95 transition ease-in-out"
               >
                 <BookOpen className="size-4" />
