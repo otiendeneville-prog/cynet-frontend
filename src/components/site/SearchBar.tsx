@@ -21,6 +21,7 @@ import {
 } from "@/hooks/use-courses";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { FactCard } from "./CourseDetail/FactCard";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
 
 export default function SearchBar() {
   return (
@@ -142,6 +143,8 @@ function SearchInput() {
 
 function SearchResults({ searchTerm }: { searchTerm: string }) {
   const { data: results, isLoading } = useSearchCourses(searchTerm);
+  const event = useGoogleAnalytics();
+
 
   return (
     <div
@@ -160,7 +163,12 @@ function SearchResults({ searchTerm }: { searchTerm: string }) {
           className="flex h-12 items-center gap-4 rounded-xl px-3 transition-all duration-150 ease-in-out hover:text-muted-foreground"
         >
           <SearchIcon className="size-4.5 text-neutral-500" />
-          <Link to="/course/$slug" params={{ slug: item.slug }}>
+          <Link to="/course/$slug" params={{ slug: item.slug }}
+            onClick={() => event.event("search_clicked", {
+              location: "SearchBar",
+              destination: "/course/$slug",
+            })}
+          >
             <span
               className="font-open-sans text-base font-semibold"
               dangerouslySetInnerHTML={{ __html: item.title }}
