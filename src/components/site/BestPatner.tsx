@@ -78,6 +78,12 @@ function BestPatner() {
               href="courses?page=1&q=/"
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                event.event("start_learning_clicked", {
+                  location: "BestPartner",
+                  destination: "courses?page=1&q=/",
+                })
+              }
               className="inline-flex items-center gap-2 px-5 h-12 rounded-lg bg-primary text-primary-foreground hover:text-amber-50 font-medium shadow-glow"
             >
               Start Learning, Choose a course
