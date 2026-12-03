@@ -45,6 +45,7 @@ const categoryStylePresets = [
 ];
 
 function SearchInput() {
+  const ga = useGoogleAnalytics();
   const [isDropdownVisible, setIsDropdownVisible] = useState<boolean>(false);
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -77,6 +78,10 @@ function SearchInput() {
   const handleSearchSubmit = () => {
     const trimmed = searchTerm.trim();
     if (!trimmed) return;
+    ga.event("search", {
+      search_term: trimmed,
+      location: "searchBar",
+    })
 
     setIsDropdownVisible(false);
     inputRef.current?.blur();
