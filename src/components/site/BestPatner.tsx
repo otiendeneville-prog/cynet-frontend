@@ -21,7 +21,7 @@ function BestPatner() {
             <div className="flex items-center gap-3 text-sm mt-9">
               <Link
                 to="/about"
-                onClick={() => event.event("about_clicked", {
+                onClick={() => event.event("mission_clicked", {
                   location: "bestPatner",
                   destination: "/about",
                 })}
