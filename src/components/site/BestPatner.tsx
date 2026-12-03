@@ -22,7 +22,7 @@ function BestPatner() {
               <Link
                 to="/about"
                 onClick={() => event.event("mission_clicked", {
-                  location: "bestPatner",
+                  location: "BestPatner",
                   destination: "/about",
                 })}
                 className="font-medium text-2xl text-white/90 hover:text-white px-20 py-5 hover:bg-secondary border border-primary"
@@ -34,6 +34,10 @@ function BestPatner() {
             <div className="flex items-center gap-3 text-sm mt-5">
               <Link
                 to="/about"
+                onClick={() => event.event("vision_clicked", {
+                  location: "BestPatner",
+                  destination: "/about",
+                })}
                 className="font-medium text-2xl text-white/90 hover:text-white  px-20 py-5 hover:bg-secondary border border-primary"
               >
                 Our Vision
@@ -45,6 +49,10 @@ function BestPatner() {
             <div className="flex items-center gap-3 text-sm mt-9">
               <Link
                 to="/about"
+                onClick={() => event.event("values_clicked", {
+                  location: "BestPatner",
+                  destination: "/about",
+                })}
                 className="font-medium text-2xl text-white/90 hover:text-white  px-20 hover:bg-secondary py-5 border border-primary"
               >
                 Our Values
@@ -54,6 +62,10 @@ function BestPatner() {
             <div className="flex items-center gap-3 text-sm mt-5">
               <Link
                 to="/about"
+                onClick={() => event.event("journey_clicked", {
+                  location: "BestPatner",
+                  destination: "/about",
+                })}
                 className="font-medium text-2xl text-white/90 hover:text-white  px-20 py-5 hover:bg-secondary  border border-primary"
               >
                 Our Journey
