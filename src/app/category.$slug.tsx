@@ -9,6 +9,7 @@ import { useCategoryCourses } from "@/hooks/use-courses";
 import { stripHtml } from "@/lib/wp";
 import { api } from "@/lib/api-client";
 import { absoluteUrl } from "@/lib/site-config";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
 
 const intakes = [
   { date: "14 Sep", mode: "Nairobi" },
@@ -63,6 +64,7 @@ export const Route = createFileRoute("/category/$slug")({
 });
 
 function CategoryPage() {
+  const event = useGoogleAnalytics();
   const { slug } = useParams({ from: "/category/$slug" });
   const { data, isLoading, isError } = useCategoryCourses(slug);
 
@@ -86,7 +88,14 @@ function CategoryPage() {
       <header className="border-b bg-gradient-to-b from-primary/5 via-background to-background">
         <div className="container mx-auto max-w-6xl px-4 pb-10 pt-6">
           <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2">
-            <Link to="/courses">
+            <Link to="/courses"
+              onClick={() => event.event("all_courses_clicked",
+                {
+                  location: "category.$slug",
+                  destination: "/courses",
+                }
+              )}
+            >
               <ArrowLeft className="mr-2 h-4 w-4" /> All courses
             </Link>
           </Button>
@@ -97,7 +106,7 @@ function CategoryPage() {
           <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight md:text-5xl">
             {category?.name
               ? category.name.charAt(0).toUpperCase() +
-                category.name.slice(1).toLowerCase()
+              category.name.slice(1).toLowerCase()
               : ""}{" "}
             in Nairobi
           </h1>
