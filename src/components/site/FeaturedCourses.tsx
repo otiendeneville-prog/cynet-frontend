@@ -3,9 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRightCircle } from "lucide-react";
 import { CardGridSkeleton, ErrorState } from "./Loaders";
 import { CourseCard } from "./CourseCard";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
 function FeaturedCourses() {
 
   const courses = useCourses({ page: 1 });
+  const event = useGoogleAnalytics();
 
 
   return (
@@ -21,6 +23,10 @@ function FeaturedCourses() {
         </div>
         <Link
           to="/courses"
+          onClick={() => event.event("view_all_clicked", {
+            location: "featuredCourses",
+            destination: "/courses",
+          })}
           className="hidden sm:inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
         >
           View all <ArrowRightCircle className="size-4" />
