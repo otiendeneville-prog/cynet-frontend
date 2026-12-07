@@ -79,7 +79,8 @@ const HeaderForScrollableSection = ({
       </div>
       <div className="flex items-center gap-1">
         {to && (
-          <Link to={to}>
+          <Link to={to}
+          >
             <Button
               className={"mr-2 h-9 prose-sm font-semibold"}
               variant="secondary"
