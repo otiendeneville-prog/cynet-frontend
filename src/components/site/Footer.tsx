@@ -208,6 +208,10 @@ export function Footer() {
                 <Mail className="size-4 mt-0.5 text-primary" />
                 <a
                   href="mailto:info@cyneteastafrica.com"
+                  onClick={() => event.event("email_clicked", {
+                    location: "footer",
+                    destination: "mailto:info@cyneteastafrica.com",
+                  })}
                   className="hover:text-primary transition-colors"
                 >
                   info@cyneteastafrica.com
