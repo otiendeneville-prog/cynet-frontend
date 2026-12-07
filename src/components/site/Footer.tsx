@@ -195,6 +195,10 @@ export function Footer() {
                 <Phone className="size-4 mt-0.5 text-primary" />
                 <a
                   href="tel:+254792972525"
+                  onClick={() => event.event("contact_clicked", {
+                    location: "footer",
+                    destination: "tel:+254792972525",
+                  })}
                   className="hover:text-primary transition-colors"
                 >
                   +254 792 972 525
