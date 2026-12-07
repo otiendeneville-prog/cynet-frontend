@@ -168,6 +168,10 @@ export function Footer() {
                 <li key={item.label}>
                   <Link
                     to={item.to}
+                    onClick={() => event.event("categories_clicked", {
+                      location: "footer",
+                      destination: "item.to",
+                    })}
                     className="hover:text-primary transition-colors"
                   >
                     {item.label}
