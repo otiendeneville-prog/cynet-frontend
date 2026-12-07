@@ -132,9 +132,10 @@ export function Footer() {
                       href={item.to}
                       target="_blank"
                       rel="noreferrer"
-                      onClick={() => event.event("categories_clicked", {
+                      onClick={() => event.event("footer_link_clicked", {
                         location: "footer",
-                        destination: "item.to",
+                        destination: item.to,
+                        link_text: item.label,
                       })}
                       className="hover:text-primary transition-colors"
                     >
@@ -147,8 +148,8 @@ export function Footer() {
                       to={item.to}
                       onClick={() => event.event("footer_link_clicked", {
                         location: "footer",
-                        link_text: "items.label",
-                        destination: "item.to",
+                        link_text: item.label,
+                        destination: item.to,
                       })}
                       className="hover:text-primary transition-colors"
                     >
