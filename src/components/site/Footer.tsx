@@ -252,6 +252,10 @@ export function Footer() {
               <span>·</span>
               <Link
                 to="/terms-and-conditions"
+                onClick={() => event.event("terms_conditions_clicked", {
+                  location: "footer",
+                  destination: "/terms-and-condition",
+                })}
                 className="hover:text-primary transition-colors"
               >
                 Terms of Service
