@@ -77,10 +77,10 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
-                // onClick={()=>event.event("x_clicked",{
-                //   location:"footer",
-                //   destination:"https://x.com/CynetA",
-                // })}
+                onClick={() => event.event("x_clicked", {
+                  location: "footer",
+                  destination: "https://x.com/CynetA",
+                })}
                 className="flex items-center justify-center w-9 h-9 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-colors"
               >
                 <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">
