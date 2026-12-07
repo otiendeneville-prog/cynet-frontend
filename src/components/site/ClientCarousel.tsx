@@ -4,6 +4,7 @@ import clientLogos from "@/lib/data/ClientLogos";
 import { useHorizontalScroll } from "@/lib/use-horizontal-srcoll";
 import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
 
 const clients = clientLogos;
 
@@ -68,6 +69,8 @@ const HeaderForScrollableSection = ({
   canScrollRight: boolean;
   scrollBy: (dir: 1 | -1) => void;
 }) => {
+  const { event } = useGoogleAnalytics();
+
   return (
     <div className="flex items-end justify-between">
       <div>
@@ -80,6 +83,12 @@ const HeaderForScrollableSection = ({
       <div className="flex items-center gap-1">
         {to && (
           <Link to={to}
+            onClick={() => event("see_more_clicked",
+              {
+                location: "ClientCarousel",
+                destination: to,
+              }
+            )}
           >
             <Button
               className={"mr-2 h-9 prose-sm font-semibold"}
