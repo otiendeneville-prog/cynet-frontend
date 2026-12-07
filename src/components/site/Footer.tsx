@@ -265,6 +265,10 @@ export function Footer() {
                 href="https://cyneteastafrica.com/cookies"
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => event.event("cookies_clicked", {
+                  location: "footer",
+                  destination: "https://cyneteastafrica.com/cookies"
+                })}
                 className="hover:text-primary transition-colors"
               >
                 Cookies
