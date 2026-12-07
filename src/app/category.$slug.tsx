@@ -185,7 +185,15 @@ function CategoryPage() {
                   </p>
                 </div>
                 <Button asChild size="sm" className="mt-4 w-full">
-                  <Link to="/course/$slug" params={{ slug: c.slug } as any}>
+                  <Link to="/course/$slug" params={{ slug: c.slug } as any}
+                    onClick={() => event.event("see_dates_clicked",
+                      {
+                        location: "category.$slug",
+                        destination: `/course/${c.slug}`,
+                        course_title: c.title,
+                      }
+                    )}
+                  >
                     See dates
                   </Link>
                 </Button>
