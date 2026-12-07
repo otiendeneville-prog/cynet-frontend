@@ -10,6 +10,8 @@ import { ClassroomSession, OnlineSession } from "@/lib/api-client";
 import { Link } from "@tanstack/react-router";
 import { Globe } from "lucide-react";
 import { CountryApi } from "@/components/ui/countryApi";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
+import { format } from "date-fns";
 interface TrainingOptionsProps {
   slug: string;
 }
@@ -17,6 +19,7 @@ interface TrainingOptionsProps {
 function TrainingOptions({ slug }: TrainingOptionsProps) {
   const onlineSessions: OnlineSession[] = defaultOnlineSessions;
   const classroomSessions: ClassroomSession[] = defaultClassroom;
+  const { event } = useGoogleAnalytics();
 
   return (
     <Section
@@ -76,6 +79,12 @@ function TrainingOptions({ slug }: TrainingOptionsProps) {
                         <Link
                           to="/course-registration/$slug/register"
                           params={{ slug } as any}
+                        // onClick={()=>event("course_registration_clicked",{
+                        //   location:"TrainingOption",
+                        //   format:"online",
+                        //   course_slug:slug,
+                        //   destination:"/course-registration/$slug/register"
+                        // })}
                         >
                           Register <ArrowRight className="ml-1 h-3 w-3" />
                         </Link>
@@ -121,6 +130,14 @@ function TrainingOptions({ slug }: TrainingOptionsProps) {
                   <Button asChild size="sm">
                     <Link
                       to="/course-registration/$slug/register"
+                      onClick={() => event("course_registration_clicked", {
+                        location: "trainingOptions",
+                        format: "classroom",
+                        city: s.city,
+                        course_slug: slug,
+                        destination: "/course-registration/$slug/register",
+                      }
+                      )}
                       params={{ slug } as any}
                     >
                       Enrol <ArrowRight className="ml-1 h-3 w-3" />
