@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone, Users, MessageCircle } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { email } from "zod";
+import { useGoogleAnalytics } from "tanstack-router-ga4";
 
 
 
@@ -23,6 +24,7 @@ const categories = [
 ];
 
 export function Footer() {
+  const event = useGoogleAnalytics();
   return (
     <>
 
@@ -60,6 +62,10 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
+                onClick={() => event.event("facebook_icon_clicked", {
+                  location: "footer",
+                  destination: "https://web.facebook.com/cyneteastafricaconsultancy/?_rdc=1&_rdr",
+                })}
                 className="flex items-center justify-center w-9 h-9 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-colors"
               >
                 <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">
@@ -71,6 +77,10 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
+                // onClick={()=>event.event("x_clicked",{
+                //   location:"footer",
+                //   destination:"https://x.com/CynetA",
+                // })}
                 className="flex items-center justify-center w-9 h-9 rounded-full border border-border text-muted-foreground hover:text-primary hover:border-primary transition-colors"
               >
                 <svg className="size-4" fill="currentColor" viewBox="0 0 24 24">
