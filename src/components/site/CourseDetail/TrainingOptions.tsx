@@ -79,12 +79,12 @@ function TrainingOptions({ slug }: TrainingOptionsProps) {
                         <Link
                           to="/course-registration/$slug/register"
                           params={{ slug } as any}
-                        // onClick={()=>event("course_registration_clicked",{
-                        //   location:"TrainingOption",
-                        //   format:"online",
-                        //   course_slug:slug,
-                        //   destination:"/course-registration/$slug/register"
-                        // })}
+                          onClick={() => event("course_registration_clicked", {
+                            location: "TrainingOption",
+                            format: "online",
+                            course_slug: slug,
+                            destination: "/course-registration/$slug/register"
+                          })}
                         >
                           Register <ArrowRight className="ml-1 h-3 w-3" />
                         </Link>
