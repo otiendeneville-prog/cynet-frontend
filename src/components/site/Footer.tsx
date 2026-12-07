@@ -132,6 +132,10 @@ export function Footer() {
                       href={item.to}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={() => event.event("about_us_clicked", {
+                        location: "footer",
+                        destination: "item.to",
+                      })}
                       className="hover:text-primary transition-colors"
                     >
                       {item.label}
@@ -141,6 +145,10 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       to={item.to}
+                      // onClick={()=>event.event("our_clients_clicked",{
+                      //   location:"footer",
+                      //   destination:"item.to",
+                      // })}
                       className="hover:text-primary transition-colors"
                     >
                       {item.label}
