@@ -241,6 +241,10 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/privacy-policy"
+                onClick={() => event.event("privacy_clicked", {
+                  location: "footer",
+                  destination: "/privacy-policy",
+                })}
                 className="hover:text-primary transition-colors"
               >
                 Privacy Policy
