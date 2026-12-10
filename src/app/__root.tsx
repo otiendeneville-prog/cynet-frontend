@@ -13,7 +13,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { FloatingWhatsApp } from "@digicroz/react-floating-whatsapp";
-import { GoogleAnalytics, useGoogleAnalytics } from "tanstack-router-ga4";
+import { Link } from "react-router-dom";
+import { GoogleAnalytics, useGoogleAnalytics } from 'tanstack-router-ga4'
+import TopNav from "@/components/site/topNav";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,13 +29,14 @@ export const Route = createRootRoute({
       { charSet: "UTF-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
       {
-        title: "Cynet East Africa Consultancy",
+        title: "Cynet East Africa Consultancy-Cynet East Africa Consultancy",
       },
+
 
       {
         name: "description",
         content:
-          "Empowering Professionals Through Expert Training & Consultancy",
+          "NITA-approved courses delivered in Nairobi, online, or in-house at your offices. 1,000+ professionals trained since 2020.",
       },
       { property: "og:type", content: "website" },
       {
@@ -81,7 +84,7 @@ export const Route = createRootRoute({
       {
         rel: "icon",
         type: "image/png",
-        href: "/assets/favicon-cynet.png",
+        href: "/assets/favicon-cynet.png"
       },
       {
         rel: "stylesheet",
@@ -106,6 +109,7 @@ function RootLayout() {
           <QueryClientProvider client={queryClient}>
             <TooltipProvider>
               <div className="min-h-screen flex flex-col bg-background text-foreground">
+                <TopNav />
                 <SiteHeader />
                 <main className="flex-1">
                   <Outlet />
@@ -116,12 +120,10 @@ function RootLayout() {
               <Sonner />
             </TooltipProvider>
             <FloatingWhatsApp
-              onClick={() =>
-                event.event("whatsapp_clicked", {
-                  location: "__root",
-                  destination: "FloatingWhatsApp",
-                })
-              }
+              onClick={() => event.event("whatsapp_clicked", {
+                location: "__root",
+                destination: "FloatingWhatsApp",
+              })}
               phoneNumber="254792972525"
               accountName="Cynet East Africa Consultancy"
               avatar="/assets/Logo-cynet.png"
