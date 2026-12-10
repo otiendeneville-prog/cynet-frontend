@@ -17,8 +17,15 @@ export default function TopNav() {
                     {tickerItems.map((course, index) => (
                         <li
                             key={`${course.id}-${index}`}
-                            className="flex items-center gap-6 shrink-0 text-sm font-medium"
+                            className="flex items-center gap- shrink-0 text-sm font-medium"
                         >
+                            <Link
+                                to="/course/$slug"
+                                params={{ slug: course.slug }}
+                                className="hover:opacity-80 transition-opacity whitespace-nowrap"
+                            >
+                                {course.title}
+                            </Link>
                             <span className="opacity-50 select-none">•</span>
                         </li>
                     ))}
