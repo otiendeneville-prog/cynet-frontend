@@ -103,7 +103,7 @@ function Contact() {
             title="Office"
             text="View Park Towers , Nairobi, Kenya"
           />
-          <InfoCard icon={Mail} title="Email" text="info@cyneteastafrica.com" />
+          <InfoCard icon={Mail} title="Email" text="training@cyneteastafrica.com" />
           <InfoCard icon={Phone} title="Phone" text="+254(7) 92972525 " />
           <div className="rounded-2xl border border-border bg-gradient-card p-6">
             <p className="text-sm font-semibold">Office hours</p>
