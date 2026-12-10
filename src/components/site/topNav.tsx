@@ -8,13 +8,13 @@ export default function TopNav() {
 
     if (isLoading || !featuredCourses.length) return null;
 
-    const tickerItems = [...featuredCourses, ...featuredCourses];
+    const scrollingCourses = [...featuredCourses, ...featuredCourses];
 
     return (
         <div className="w-full overflow-hidden bg-primary text-primary-foreground border-b border-border">
             <div className="py-2 animate-loop-scroll">
                 <ul className="flex items-center gap-8 px-4">
-                    {tickerItems.map((course, index) => (
+                    {scrollingCourses.map((course, index) => (
                         <li
                             key={`${course.id}-${index}`}
                             className="flex items-center gap- shrink-0 text-sm font-medium"
