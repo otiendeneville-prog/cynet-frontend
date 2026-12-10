@@ -21,7 +21,7 @@ export default function TopNav() {
                         >
                             <Link
                                 to="/course/$slug"
-                                params={{ slug: course.slug }}
+                                params={{ slug: course.slug } as any}
                                 className="hover:opacity-80 transition-opacity whitespace-nowrap"
                             >
                                 {course.title}
