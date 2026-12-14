@@ -18,7 +18,7 @@ export default function TopNav() {
                     {scrollingCourses.map((course, index) => (
                         <li
                             key={`${course.id}-${index}`}
-                            className="flex items-center gap- shrink-0 text-sm font-medium"
+                            className="flex items-center gap-7 shrink-0 text-sm font-medium"
                         >
                             <Link
                                 to="/course/$slug"

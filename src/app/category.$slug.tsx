@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, Clock, MapPin, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +26,11 @@ const testimonial = {
 };
 
 export const Route = createFileRoute("/category/$slug")({
+  loader: async ({ params }) => {
+    const data = await api.getCategoryCourses(params.slug);
+    if (!data?.category) throw notFound();
+    return data;
+  },
   head: async ({ params }) => {
     try {
       const { category } = await api.getCategoryCourses(params.slug);
@@ -64,23 +69,12 @@ export const Route = createFileRoute("/category/$slug")({
 });
 
 function CategoryPage() {
+  const { category, courses } = Route.useLoaderData();
   const event = useGoogleAnalytics();
   const { slug } = useParams({ from: "/category/$slug" });
   const { data, isLoading, isError } = useCategoryCourses(slug);
 
-  if (isLoading) {
-    return (
-      <div className="container mx-auto max-w-6xl space-y-6 px-4 py-12">
-        <div className="h-6 w-32 animate-pulse rounded bg-muted" />
-        <div className="h-12 w-3/4 animate-pulse rounded bg-muted" />
-        <div className="h-40 w-full animate-pulse rounded-xl bg-muted" />
-      </div>
-    );
-  }
 
-  if (isError || !data) return <ErrorState />;
-
-  const { category, courses } = data;
 
   return (
     <article className="bg-background">
