@@ -25,14 +25,15 @@ const queryClient = new QueryClient({
 });
 
 export const Route = createRootRoute({
+
   loader: async () => {
-    try {
-      return { categories: await api.listCategories() };
-    } catch {
-      return { categories: [] };
-    }
+    const [categories, courses] = await Promise.all([
+      api.listCategories().catch(() => []),
+      api.listCourses().catch(() => []),
+    ]);
+    return { categories, courses };
   },
-  staleTime: 30 * 60 * 1000,
+  staleTime: 5 * 60 * 1000,
   head: () => ({
     meta: [
       { charSet: "UTF-8" },
