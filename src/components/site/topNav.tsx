@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useCourses } from "@/hooks/use-courses";
 
 export default function TopNav() {
+
     const { data: courses = [], isLoading } = useCourses();
 
     const featuredCourses = courses.slice(0, 20);
@@ -11,7 +12,7 @@ export default function TopNav() {
     const scrollingCourses = [...featuredCourses, ...featuredCourses];
 
     return (
-        <div className="w-full overflow-hidden bg-primary text-primary-foreground border-b border-border">
+        <div className="w-full overflow-hidden  border-b border-border">
             <div className="py-2 animate-loop-scroll">
                 <ul className="flex items-center gap-8 px-4">
                     {scrollingCourses.map((course, index) => (

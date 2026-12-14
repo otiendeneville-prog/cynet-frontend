@@ -34,12 +34,13 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const { courses } = Route.useLoaderData();
   return (
     <div>
       <HeroSection />
       <CategoriesSection />
       <OurServices />
-      <FeaturedCourses />
+      <FeaturedCourses courses={changed} />
       <ClientCarousel />
       {/* <CompanyDetails /> */}
       <Testimonials />
