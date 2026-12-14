@@ -9,6 +9,15 @@ import BestPatner from "@/components/site/BestPatner";
 import OurServices from "@/components/site/OurServices";
 
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    try {
+      return { coures: await api.listCourses({ page: 1 }) };
+    }
+    catch (error) {
+      console.log("Failed to load the courses:", error);
+      return { courses: [] };
+    }
+  },
   head: async () => {
     try {
 
