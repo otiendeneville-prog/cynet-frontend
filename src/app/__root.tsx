@@ -16,6 +16,7 @@ import { FloatingWhatsApp } from "@digicroz/react-floating-whatsapp";
 import { Link } from "react-router-dom";
 import { GoogleAnalytics, useGoogleAnalytics } from 'tanstack-router-ga4'
 import TopNav from "@/components/site/topNav";
+import { api } from "@/lib/api-client";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -24,6 +25,14 @@ const queryClient = new QueryClient({
 });
 
 export const Route = createRootRoute({
+  loader: async () => {
+    try {
+      return { categories: await api.listCategories() };
+    } catch {
+      return { categories: [] };
+    }
+  },
+  staleTime: 30 * 60 * 1000,
   head: () => ({
     meta: [
       { charSet: "UTF-8" },

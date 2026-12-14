@@ -7,18 +7,9 @@ import ClientCarousel from "@/components/site/ClientCarousel";
 import Testimonials from "@/components/site/Testimonial";
 import BestPatner from "@/components/site/BestPatner";
 import OurServices from "@/components/site/OurServices";
-import { api } from "@/lib/api-client";
 
 export const Route = createFileRoute("/")({
-  loader: async () => {
-    try {
-      return { coures: await api.listCourses({ page: 1 }) };
-    }
-    catch (error) {
-      console.log("Failed to load the courses:", error);
-      return { courses: [] };
-    }
-  },
+
   head: async () => {
     try {
 
@@ -44,13 +35,12 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { courses } = Route.useLoaderData();
   return (
     <div>
       <HeroSection />
       <CategoriesSection />
       <OurServices />
-      <FeaturedCourses courses={changed} />
+      <FeaturedCourses />
       <ClientCarousel />
       {/* <CompanyDetails /> */}
       <Testimonials />
