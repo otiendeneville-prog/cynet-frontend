@@ -7,6 +7,7 @@ import ClientCarousel from "@/components/site/ClientCarousel";
 import Testimonials from "@/components/site/Testimonial";
 import BestPatner from "@/components/site/BestPatner";
 import OurServices from "@/components/site/OurServices";
+import { api } from "@/lib/api-client";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
