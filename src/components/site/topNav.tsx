@@ -1,13 +1,13 @@
-import { Link } from "@tanstack/react-router";
-import { useCourses } from "@/hooks/use-courses";
+import { getRouteApi, Link } from "@tanstack/react-router";
+
+const rootRoute = getRouteApi("__root__");
 
 export default function TopNav() {
-
-    const { data: courses = [], isLoading } = useCourses();
+    const { courses } = rootRoute.useLoaderData();
 
     const featuredCourses = courses.slice(0, 20);
 
-    if (isLoading || !featuredCourses.length) return null;
+    if (!featuredCourses.length) return null;
 
     const scrollingCourses = [...featuredCourses, ...featuredCourses];
 
@@ -18,7 +18,7 @@ export default function TopNav() {
                     {scrollingCourses.map((course, index) => (
                         <li
                             key={`${course.id}-${index}`}
-                            className="flex items-center gap- shrink-0 text-sm font-medium"
+                            className="flex items-center shrink-0 text-sm font-medium"
                         >
                             <Link
                                 to="/course/$slug"
