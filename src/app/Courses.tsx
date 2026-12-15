@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
@@ -7,6 +7,8 @@ import { api } from "@/lib/api-client";
 import { CourseCard } from "@/components/site/CourseCard";
 import { CardGridSkeleton, ErrorState } from "@/components/site/Loaders";
 import { cn } from "@/lib/utils";
+import { Category } from "iconsax-reactjs";
+import { useCategoryCourses } from "@/hooks/use-courses";
 
 const searchSchema = z.object({
   category: z.number().optional(),
@@ -15,6 +17,14 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/Courses")({
+  loader: async ({ params }) => {
+    const data = await api.getCategoryCourses(params.slug);
+    if (!data?.category) {
+      throw notFound();
+    }
+    return data;
+  },
+
   head: () => ({
     meta: [{ title: "Courses | Cynet East Africa" }],
   }),
