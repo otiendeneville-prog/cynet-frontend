@@ -17,6 +17,7 @@ import { Link } from "react-router-dom";
 import { GoogleAnalytics, useGoogleAnalytics } from 'tanstack-router-ga4'
 import TopNav from "@/components/site/topNav";
 import { api } from "@/lib/api-client";
+import { courseCategories } from "@/lib/wp";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -27,11 +28,11 @@ const queryClient = new QueryClient({
 export const Route = createRootRoute({
 
   loader: async () => {
-    const [categories, courses] = await Promise.all([
+    const [courseCategories, courses] = await Promise.all([
       api.listCategories().catch(() => []),
       api.listCourses().catch(() => []),
     ]);
-    return { categories, courses };
+    return { courseCategories, courses };
   },
   staleTime: 5 * 60 * 1000,
   head: () => ({
