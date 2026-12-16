@@ -1,9 +1,11 @@
-import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, Clock, MapPin, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { ErrorState } from "@/components/site/Loaders";
 import { Section } from "@/components/site/CourseDetail/Section";
+import { useCategoryCourses } from "@/hooks/use-courses";
 import { stripHtml } from "@/lib/wp";
 import { api } from "@/lib/api-client";
 import { absoluteUrl } from "@/lib/site-config";
@@ -16,34 +18,17 @@ const intakes = [
 ];
 
 const testimonial = {
-  quote: "The hands-on exercises made it immediately useful in our county reporting.",
+  quote:
+    "The hands-on exercises made it immediately useful in our county reporting.",
   name: "Jane Doe",
   role: "M&E Officer",
   organisation: "County Government",
 };
 
 export const Route = createFileRoute("/category/$slug")({
-  loader: async ({ params }) => {
-    const res = await api.getCategoryCourses(params.slug);
-    const payload = (res as any)?.data ?? res;
-    if (!payload?.category) throw notFound();
-    return payload;
-  },
-  pendingComponent: () => (
-    <div className="container mx-auto max-w-6xl space-y-6 px-4 py-12">
-      <div className="h-6 w-32 animate-pulse rounded bg-muted" />
-      <div className="h-12 w-3/4 animate-pulse rounded bg-muted" />
-      <div className="h-40 w-full animate-pulse rounded-xl bg-muted" />
-    </div>
-  ),
-  head: ({ loaderData, params }) => {
+  head: async ({ params }) => {
     try {
-      const category = loaderData?.category;
-      if (!category) {
-        return {
-          meta: [{ title: "Course Category | Cynet East Africa Consultancy" }],
-        };
-      }
+      const { category } = await api.getCategoryCourses(params.slug);
 
       const title = `${category.name} Courses in Nairobi | Cynet East Africa Consultancy`;
       const description = category.description
@@ -81,7 +66,21 @@ export const Route = createFileRoute("/category/$slug")({
 function CategoryPage() {
   const event = useGoogleAnalytics();
   const { slug } = useParams({ from: "/category/$slug" });
-  const { category, courses = [] } = Route.useLoaderData();
+  const { data, isLoading, isError } = useCategoryCourses(slug);
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto max-w-6xl space-y-6 px-4 py-12">
+        <div className="h-6 w-32 animate-pulse rounded bg-muted" />
+        <div className="h-12 w-3/4 animate-pulse rounded bg-muted" />
+        <div className="h-40 w-full animate-pulse rounded-xl bg-muted" />
+      </div>
+    );
+  }
+
+  if (isError || !data) return <ErrorState />;
+
+  const { category, courses } = data;
 
   return (
     <article className="bg-background">
@@ -89,14 +88,13 @@ function CategoryPage() {
       <header className="border-b bg-gradient-to-b from-primary/5 via-background to-background">
         <div className="container mx-auto max-w-6xl px-4 pb-10 pt-6">
           <Button asChild variant="ghost" size="sm" className="mb-6 -ml-2">
-            <Link
-              to="/courses"
-              onClick={() =>
-                event.event("all_courses_clicked", {
-                  location: `category.${slug}`,
+            <Link to="/courses"
+              onClick={() => event.event("all_courses_clicked",
+                {
+                  location: "category.$slug",
                   destination: "/courses",
-                })
-              }
+                }
+              )}
             >
               <ArrowLeft className="mr-2 h-4 w-4" /> All courses
             </Link>
@@ -141,7 +139,7 @@ function CategoryPage() {
           title={`${category?.name} programs`}
         >
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((c: any) => (
+            {courses.map((c) => (
               <div
                 key={c.id}
                 className="flex flex-col justify-between rounded-2xl border bg-card p-5 shadow-sm transition hover:border-primary/40"
@@ -157,13 +155,13 @@ function CategoryPage() {
                     <span className="inline-flex items-center gap-1.5">
                       <MapPin className="h-3.5 w-3.5" /> Nairobi or virtual
                     </span>
-                    <aside className="w-full space-y-4">
+                    <aside className="space-y-4 w-full">
                       {c.featured_image && (
-                        <div className="mt-4 aspect-video w-full overflow-hidden rounded-2xl bg-muted shadow-sm">
+                        <div className="mt-4 rounded-2xl shadow-sm aspect-video w-full bg-muted overflow-hidden">
                           <img
                             src={c.featured_image}
                             alt={c.title}
-                            className="h-full w-full rounded-2xl object-cover object-center transition duration-300 hover:scale-105"
+                            className="h-full w-full object-cover rounded-2xl object-center transition duration-300 hover:scale-105"
                             loading="eager"
                           />
                         </div>
@@ -172,14 +170,14 @@ function CategoryPage() {
                   </div>
 
                   <p className="mt-3 text-sm font-medium text-foreground">
-                    <span className="text-xs font-normal text-muted-foreground">
+                    <span className="text-xs text-muted-foreground font-normal">
                       Classroom
                     </span>
                     <br />
                     KES 110,000 &middot; USD 1,200
                   </p>
                   <p className="mt-3 text-sm font-medium text-foreground">
-                    <span className="text-xs font-normal text-muted-foreground">
+                    <span className="text-xs text-muted-foreground font-normal">
                       Virtual
                     </span>
                     <br />
@@ -187,16 +185,14 @@ function CategoryPage() {
                   </p>
                 </div>
                 <Button asChild size="sm" className="mt-4 w-full">
-                  <Link
-                    to="/course/$slug"
-                    params={{ slug: c.slug } as any}
-                    onClick={() =>
-                      event.event("see_dates_clicked", {
-                        location: `category.${slug}`,
+                  <Link to="/course/$slug" params={{ slug: c.slug } as any}
+                    onClick={() => event.event("see_dates_clicked",
+                      {
+                        location: "category.$slug",
                         destination: `/course/${c.slug}`,
                         course_title: c.title,
-                      })
-                    }
+                      }
+                    )}
                   >
                     See dates
                   </Link>

@@ -17,14 +17,12 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/Courses")({
-  loader: async ({ params }) => {
-    const data = await api.getCategoryCourses(params.slug);
-    if (!data?.category) {
-      throw notFound();
-    }
-    return data;
-  },
-
+  // loader: async ({ params }) => {
+  //   const data = await fetch Category(params.slug);
+  //   if (!data ? Category) throw
+  //   notFound();
+  //   return data;
+  // },
   head: () => ({
     meta: [{ title: "Courses | Cynet East Africa" }],
   }),
