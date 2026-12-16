@@ -1,9 +1,9 @@
-import { Link, useLoaderData } from "@tanstack/react-router";
+import { useCategories } from "@/hooks/use-courses";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 
 function CategoriesSection() {
-  // Read SSR-prefetched categories directly from __root.tsx
-  const { categories } = useLoaderData({ from: "__root__" });
+  const categories = useCategories();
 
   return (
     <section className="border-t border-border bg-card/40">
@@ -20,15 +20,23 @@ function CategoriesSection() {
             governance, and more.
           </p>
         </div>
-
-        {categories && categories.length > 0 && (
+        {categories.isLoading && (
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {categories.map((c) => (
+            {Array.from({ length: 9 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-20 rounded-xl bg-neutral-200 animate-pulse"
+              />
+            ))}
+          </div>
+        )}
+        {categories.data && (
+          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {categories.data.map((c) => (
               <Link
                 key={c.id}
-                to="/courses"
-                search={{ category: c.id }}
-                className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-primary/40 transition"
+                to={`/courses?category=${c.id}`}
+                className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-primary/40transition"
               >
                 <div className="size-11 rounded-lg bg-primary/10 text-primary grid place-items-center shrink-0">
                   <BookOpen className="size-5" />
