@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, useLoaderData, useParams } from "@tanstack/react-router";
 import {
   ArrowLeft,
   Award,
@@ -57,6 +57,7 @@ export const Route = createFileRoute("/course/$slug")({
     }
   },
   head: async ({ params }) => {
+    const { course: initialCourse } = Route.useLoaderData();
     try {
       const course = await api.getCourse(params.slug);
 
