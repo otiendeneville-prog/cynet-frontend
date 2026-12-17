@@ -57,7 +57,6 @@ export const Route = createFileRoute("/course/$slug")({
     }
   },
   head: async ({ params }) => {
-    const { course: initialCourse } = Route.useLoaderData();
     try {
       const course = await api.getCourse(params.slug);
 
@@ -109,6 +108,8 @@ function CourseDetail() {
   const { slug = "" } = useParams({ from: "/course/$slug" });
   const reg = useRegistration();
   const { data: course, isLoading, isError } = useCourse(slug);
+  const { course: initialCourse } = Route.useLoaderData();
+
 
   if (isLoading) {
     return (
