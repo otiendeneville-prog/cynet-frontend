@@ -47,6 +47,15 @@ const splitLines = (v: Maybe<string | string[]>): string[] =>
     .filter(Boolean);
 
 export const Route = createFileRoute("/course/$slug")({
+  loader: async ({ params }) => {
+    try {
+      const course = await api.getCourse(params.slug);
+      return { course };
+    } catch (error) {
+      console.error('Failed to load course on server:', error);
+      return { course: null };
+    }
+  },
   head: async ({ params }) => {
     try {
       const course = await api.getCourse(params.slug);
