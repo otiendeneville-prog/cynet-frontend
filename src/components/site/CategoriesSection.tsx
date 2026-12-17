@@ -3,7 +3,7 @@ import { Link, useLoaderData } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 
 function CategoriesSection() {
-  const { courses } = useLoaderData({ from: "/" });
+  // const { courses } = useLoaderData({ from: "/" });
 
   const categories = useCategories();
 
