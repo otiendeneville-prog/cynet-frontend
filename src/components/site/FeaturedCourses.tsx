@@ -1,13 +1,14 @@
 import { useCourses } from "@/hooks/use-courses";
-import { Link } from "@tanstack/react-router";
+import { Link, useLoaderData } from "@tanstack/react-router";
 import { ArrowRightCircle } from "lucide-react";
 import { CardGridSkeleton, ErrorState } from "./Loaders";
 import { CourseCard } from "./CourseCard";
 import { useGoogleAnalytics } from "tanstack-router-ga4";
 function FeaturedCourses() {
 
-  const courses = useCourses({ page: 1 });
+  // const courses = useCourses({ page: 1 });
   const event = useGoogleAnalytics();
+  const { courses } = useLoaderData({ from: "/" });
 
 
   return (
@@ -33,13 +34,20 @@ function FeaturedCourses() {
         </Link>
       </div>
 
-      {courses.isLoading && <CardGridSkeleton />}
+      {/* {courses.isLoading && <CardGridSkeleton />}
       {courses.isError && (
         <ErrorState message={(courses.error as Error).message} />
       )}
       {courses.data && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {courses?.data?.slice(0, 6).map((c, i) => (
+            <CourseCard key={c.id} course={c} index={i} />
+          ))}
+        </div>
+      )} */}
+      {courses && courses.length > 0 && (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {courses.slice(0, 6).map((c, i) => (
             <CourseCard key={c.id} course={c} index={i} />
           ))}
         </div>

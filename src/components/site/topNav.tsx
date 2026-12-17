@@ -10,7 +10,6 @@ export default function TopNav() {
 
     if (!featuredCourses.length) return null;
     const scrollingCourses = [...featuredCourses, ...featuredCourses];
-
     return (
         <div className="w-full overflow-hidden  border-b border-border">
             <div className="py-2 animate-loop-scroll">

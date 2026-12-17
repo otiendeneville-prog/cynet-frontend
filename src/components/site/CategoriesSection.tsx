@@ -1,8 +1,10 @@
 import { useCategories } from "@/hooks/use-courses";
-import { Link } from "@tanstack/react-router";
+import { Link, useLoaderData } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 
 function CategoriesSection() {
+  const { courses } = useLoaderData({ from: "/" });
+
   const categories = useCategories();
 
   return (

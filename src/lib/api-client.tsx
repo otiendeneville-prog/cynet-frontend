@@ -423,14 +423,23 @@ export const api = {
 
 
   listCategories: async () => {
-    const items = await get<WPCategoryItem[]>("/course_category", {
-      per_page: 50,
-      hide_empty: true,
-      orderby: "count",
-      order: "desc",
-    });
-    return items.map(mapCategory);
+    try {
+      const items = await get<WPCategoryItem[]>("/course_category", {
+        per_page: 50,
+        hide_empty: true,
+        orderby: "count",
+        order: "desc",
+      });
+      return items.map(mapCategory);
+    } catch (error) {
+      console.warn(
+        "WordPress categories unavailable on SSR. Using fallback categories.",
+        error,
+      );
+      return defaultFeaturedCourses.flatMap((c) => c.categories);
+    }
   },
+
 
   getPage: async (slug: string) => {
     const items = await get<WPPageItem[]>("/pages", { slug });
