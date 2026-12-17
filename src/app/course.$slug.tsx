@@ -104,14 +104,17 @@ export const Route = createFileRoute("/course/$slug")({
   component: CourseDetail,
 });
 
+
 function CourseDetail() {
   const { slug = "" } = useParams({ from: "/course/$slug" });
-  const reg = useRegistration();
-  const { data: course, isLoading, isError } = useCourse(slug);
   const { course: initialCourse } = Route.useLoaderData();
+  const reg = useRegistration();
+
+  const { data: queryCourse, isLoading, isError } = useCourse(slug);
+  const course = queryCourse ?? initialCourse;
 
 
-  if (isLoading) {
+  if (isLoading && !course) {
     return (
       <div className="container mx-auto max-w-6xl space-y-6 px-4 py-12">
         <div className="h-6 w-32 animate-pulse rounded bg-muted" />
@@ -122,7 +125,7 @@ function CourseDetail() {
     );
   }
 
-  if (isError) return <ErrorState />;
+  if (isError && course) return <ErrorState />;
 
   if (!course) {
     return (
