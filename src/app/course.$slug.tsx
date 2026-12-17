@@ -125,7 +125,7 @@ function CourseDetail() {
     );
   }
 
-  if (isError && course) return <ErrorState />;
+  if (isError && !course) return <ErrorState />;
 
   if (!course) {
     return (
