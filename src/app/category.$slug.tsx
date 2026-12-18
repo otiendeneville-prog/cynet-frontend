@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useParams } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, Clock, MapPin, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -26,6 +26,13 @@ const testimonial = {
 };
 
 export const Route = createFileRoute("/category/$slug")({
+  loader: async ({ params }) => {
+    const data = await api.getCategoryCourses(params.slug);
+    if (!data?.category) {
+      throw notFound();
+    }
+    return data;
+  },
   head: async ({ params }) => {
     try {
       const { category } = await api.getCategoryCourses(params.slug);
