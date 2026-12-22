@@ -1,11 +1,9 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import { useState, useEffect } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { z } from "zod";
 import { api } from "@/lib/api-client";
 import { CourseCard } from "@/components/site/CourseCard";
-import { CardGridSkeleton, ErrorState } from "@/components/site/Loaders";
 import { cn } from "@/lib/utils";
 
 const searchSchema = z.object({
@@ -19,69 +17,69 @@ export const Route = createFileRoute("/Courses")({
     meta: [{ title: "Courses | Cynet East Africa" }],
   }),
   validateSearch: searchSchema,
+  loaderDeps: ({ search }) => ({
+    category: search.category,
+    page: search.page,
+    q: search.q,
+  }),
+  loader: async ({ deps }) => {
+    const [categories, courses] = await Promise.all([
+      api.listCategories(),
+      api.listPaginatedCourses({
+        page: deps.page,
+        per_page: 12,
+        category: deps.category,
+        search: deps.q || undefined,
+      }),
+    ]);
+    return { categories, courses };
+  },
   component: Courses,
 });
 
 function Courses() {
-  const navigate = useNavigate({ from: "/Courses" });
+  const navigate = Route.useNavigate();
   const { category, page = 1, q = "" } = Route.useSearch();
+  const { categories, courses } = Route.useLoaderData();
 
   const [search, setSearch] = useState(q);
-  const [debouncedSearch, setDebouncedSearch] = useState(q);
-
   const [prevQ, setPrevQ] = useState(q);
   if (q !== prevQ) {
     setPrevQ(q);
     setSearch(q);
-    setDebouncedSearch(q);
   }
 
+  const setParam = useCallback(
+    (key: keyof typeof searchSchema.shape, value?: string | number) => {
+      navigate({
+        search: ((prev: Record<string, unknown>) => {
+          const next = { ...prev };
+
+          if (value === undefined || value === "" || value === null) {
+            delete next[key];
+          } else {
+            next[key] =
+              typeof value === "string" && key !== "q" ? Number(value) : value;
+          }
+
+          if (key !== "page") {
+            delete next.page;
+          }
+
+          return next;
+        }) as any,
+        replace: true,
+      });
+    },
+    [navigate],
+  );
+
   useEffect(() => {
-    const t = setTimeout(() => setDebouncedSearch(search), 350);
+    const t = setTimeout(() => {
+      if (search !== q) setParam("q", search);
+    }, 350);
     return () => clearTimeout(t);
-  }, [search]);
-
-  const setParam = (
-    key: keyof typeof searchSchema.shape,
-    value?: string | number,
-  ) => {
-    navigate({
-      search: (prev) => {
-        const next = { ...prev };
-
-        if (value === undefined || value === "" || value === null) {
-          delete next[key];
-        } else {
-          next[key] =
-            typeof value === "string" && key !== "q" ? Number(value) : value;
-        }
-
-        if (key !== "page") {
-          delete next.page;
-        }
-
-        return next;
-      },
-      replace: true,
-    });
-  };
-
-  const categories = useQuery({
-    queryKey: ["categories"],
-    queryFn: api.listCategories,
-  });
-
-  const courses = useQuery({
-    queryKey: ["courses", { page, category, search: debouncedSearch }],
-    queryFn: () =>
-      api.listPaginatedCourses({
-        page,
-        per_page: 12,
-        category,
-        search: debouncedSearch || undefined,
-      }),
-    placeholderData: keepPreviousData,
-  });
+  }, [search, q, setParam]);
 
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
@@ -105,10 +103,7 @@ function Courses() {
               type="search"
               placeholder="Search courses…"
               value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setParam("q", e.target.value);
-              }}
+              onChange={(e) => setSearch(e.target.value)}
               className="w-full h-11 pl-10 pr-3 rounded-lg  border border-border text-sm focus:outline-none focus:ring-2 focus:ring-ring/40"
             />
           </div>
@@ -129,7 +124,7 @@ function Courses() {
               >
                 All categories
               </button>
-              {categories.data?.map((c) => (
+              {categories.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => setParam("category", c.id)}
@@ -153,33 +148,28 @@ function Courses() {
         </aside>
 
         <div>
-          {courses.isLoading && <CardGridSkeleton />}
-          {courses.isError && (
-            <ErrorState message={(courses.error as Error).message} />
-          )}
-          {courses.data?.data.length === 0 && (
+          {courses.data.length === 0 && (
             <div className="rounded-xl border border-border bg-card p-10 text-center text-muted-foreground">
               No courses found. Try clearing filters.
             </div>
           )}
-          {courses.data && courses.data.data.length > 0 && (
+          {courses.data.length > 0 && (
             <>
               <div className="flex items-center justify-between mb-4 text-sm text-muted-foreground">
                 <p>
-                  Showing {courses.data.data.length} of{" "}
+                  Showing {courses.data.length} of{" "}
                   <span className="text-foreground font-medium">
-                    {courses.data.total ?? courses.data.meta.total}
+                    {courses.total ?? courses.meta.total}
                   </span>{" "}
                   programs
                 </p>
                 <p>
-                  Page {page} /{" "}
-                  {courses.data.last_page ?? courses.data.meta.last_page}
+                  Page {page} / {courses.last_page ?? courses.meta.last_page}
                 </p>
               </div>
 
               <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                {courses.data.data.map((c, i) => (
+                {courses.data.map((c, i) => (
                   <CourseCard key={c.id} course={c} index={i} />
                 ))}
               </div>
@@ -193,13 +183,11 @@ function Courses() {
                   <ChevronLeft className="size-4" /> Prev
                 </button>
                 <span className="px-4 text-sm text-muted-foreground">
-                  Page {page} of{" "}
-                  {courses.data.last_page ?? courses.data.meta.last_page}
+                  Page {page} of {courses.last_page ?? courses.meta.last_page}
                 </span>
                 <button
                   disabled={
-                    page >=
-                    (courses.data.last_page ?? courses.data.meta.last_page)
+                    page >= (courses.last_page ?? courses.meta.last_page)
                   }
                   onClick={() => setParam("page", page + 1)}
                   className="inline-flex items-center gap-1 px-4 h-10 rounded-lg bg-secondary border border-border text-sm disabled:opacity-40 hover:bg-muted transition"

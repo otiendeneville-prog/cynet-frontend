@@ -1,11 +1,9 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Calendar, Clock, MapPin, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { ErrorState } from "@/components/site/Loaders";
 import { Section } from "@/components/site/CourseDetail/Section";
-import { useCategoryCourses } from "@/hooks/use-courses";
 import { stripHtml } from "@/lib/wp";
 import { api } from "@/lib/api-client";
 import { absoluteUrl } from "@/lib/site-config";
@@ -25,60 +23,63 @@ const testimonial = {
 };
 
 export const Route = createFileRoute("/category/$slug")({
-  head: async ({ params }) => {
-    try {
-      const { category } = await api.getCategoryCourses(params.slug);
-
-      const title = `${category.name} Courses in Nairobi | Cynet East Africa Consultancy`;
-      const description = category.description
-        ? stripHtml(category.description)
-        : `Browse ${category.name.toLowerCase()} training programs at Cynet East Africa Consultancy. Classroom, virtual, or in-house delivery in Nairobi.`;
-
+  loader: ({ params }) => api.getCategoryCourses(params.slug),
+  head: ({ params, loaderData }) => {
+    const { category } = loaderData;
+    if (!category) {
       return {
         meta: [
-          { title },
-          { name: "description", content: description },
-          { name: "robots", content: "index, follow" },
-          { property: "og:title", content: title },
-          { property: "og:description", content: description },
-          { property: "og:type", content: "website" },
-          { name: "twitter:title", content: title },
-          { name: "twitter:description", content: description },
+          { title: "Course Category | Cynet East Africa Consultancy" },
+          { name: "robots", content: "noindex, follow" },
         ],
-        links: [
-          {
-            rel: "canonical",
-            href: absoluteUrl(`/category/${params.slug}`),
-          },
-        ],
-      };
-    } catch (error) {
-      console.error("Failed to load SEO data:", error);
-      return {
-        meta: [{ title: "Course Category | Cynet East Africa Consultancy" }],
       };
     }
+
+    const title = `${category.name} Courses in Nairobi | Cynet East Africa Consultancy`;
+    const description = category.description
+      ? stripHtml(category.description)
+      : `Browse ${category.name.toLowerCase()} training programs at Cynet East Africa Consultancy. Classroom, virtual, or in-house delivery in Nairobi.`;
+
+    return {
+      meta: [
+        { title },
+        { name: "description", content: description },
+        { name: "robots", content: "index, follow" },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+      ],
+      links: [
+        {
+          rel: "canonical",
+          href: absoluteUrl(`/category/${params.slug}`),
+        },
+      ],
+    };
   },
   component: CategoryPage,
 });
 
 function CategoryPage() {
-  const { slug } = useParams({ from: "/category/$slug" });
-  const { data, isLoading, isError } = useCategoryCourses(slug);
+  const { category, courses } = Route.useLoaderData();
 
-  if (isLoading) {
+  if (!category) {
     return (
-      <div className="container mx-auto max-w-6xl space-y-6 px-4 py-12">
-        <div className="h-6 w-32 animate-pulse rounded bg-muted" />
-        <div className="h-12 w-3/4 animate-pulse rounded bg-muted" />
-        <div className="h-40 w-full animate-pulse rounded-xl bg-muted" />
+      <div className="container mx-auto max-w-3xl px-4 py-20 text-center">
+        <h1 className="mb-3 text-3xl font-bold">Category not found</h1>
+        <p className="mb-6 text-muted-foreground">
+          We couldn't find a course category with that slug.
+        </p>
+        <Button asChild>
+          <Link to="/courses">
+            <ArrowLeft className="mr-2 h-4 w-4" /> Back to courses
+          </Link>
+        </Button>
       </div>
     );
   }
-
-  if (isError || !data) return <ErrorState />;
-
-  const { category, courses } = data;
 
   return (
     <article className="bg-background">
