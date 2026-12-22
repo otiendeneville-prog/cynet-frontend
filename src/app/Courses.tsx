@@ -1,11 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { z } from "zod";
 import { api } from "@/lib/api-client";
 import { CourseCard } from "@/components/site/CourseCard";
-import { CardGridSkeleton, ErrorState } from "@/components/site/Loaders";
 import { cn } from "@/lib/utils";
 
 const searchSchema = z.object({
@@ -15,8 +13,32 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/Courses")({
+  loaderDeps: ({ search }) => ({
+    category: search.category,
+    page: search.page,
+    q: search.q,
+  }),
+  loader: async ({ deps }) => {
+    const [categories, courses] = await Promise.all([
+      api.listCategories(),
+      api.listPaginatedCourses({
+        page: deps.page,
+        per_page: 12,
+        category: deps.category,
+        search: deps.q || undefined,
+      }),
+    ]);
+    return { categories, courses };
+  },
   head: () => ({
-    meta: [{ title: "Courses | Cynet East Africa" }],
+    meta: [
+      { title: "Courses | Cynet East Africa" },
+      {
+        name: "description",
+        content:
+          "Browse expert-led professional training courses in Nairobi, online, or in-house with Cynet East Africa.",
+      },
+    ],
   }),
   validateSearch: searchSchema,
   component: Courses,
@@ -27,19 +49,27 @@ function Courses() {
   const { category, page = 1, q = "" } = Route.useSearch();
 
   const [search, setSearch] = useState(q);
-  const [debouncedSearch, setDebouncedSearch] = useState(q);
-
   const [prevQ, setPrevQ] = useState(q);
   if (q !== prevQ) {
     setPrevQ(q);
     setSearch(q);
-    setDebouncedSearch(q);
   }
 
   useEffect(() => {
-    const t = setTimeout(() => setDebouncedSearch(search), 350);
+    if (search === q) return;
+
+    const t = setTimeout(() => {
+      navigate({
+        search: (prev) => ({
+          ...prev,
+          q: search || undefined,
+          page: undefined,
+        }),
+        replace: true,
+      });
+    }, 350);
     return () => clearTimeout(t);
-  }, [search]);
+  }, [search, navigate]);
 
   const setParam = (
     key: keyof typeof searchSchema.shape,
@@ -66,22 +96,7 @@ function Courses() {
     });
   };
 
-  const categories = useQuery({
-    queryKey: ["categories"],
-    queryFn: api.listCategories,
-  });
-
-  const courses = useQuery({
-    queryKey: ["courses", { page, category, search: debouncedSearch }],
-    queryFn: () =>
-      api.listPaginatedCourses({
-        page,
-        per_page: 12,
-        category,
-        search: debouncedSearch || undefined,
-      }),
-    placeholderData: keepPreviousData,
-  });
+  const { categories, courses } = Route.useLoaderData();
 
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
@@ -107,7 +122,6 @@ function Courses() {
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
-                setParam("q", e.target.value);
               }}
               className="w-full h-11 pl-10 pr-3 rounded-lg  border border-border text-sm focus:outline-none focus:ring-2 focus:ring-ring/40"
             />
@@ -129,7 +143,7 @@ function Courses() {
               >
                 All categories
               </button>
-              {categories.data?.map((c) => (
+              {categories.map((c) => (
                 <button
                   key={c.id}
                   onClick={() => setParam("category", c.id)}
@@ -153,33 +167,28 @@ function Courses() {
         </aside>
 
         <div>
-          {courses.isLoading && <CardGridSkeleton />}
-          {courses.isError && (
-            <ErrorState message={(courses.error as Error).message} />
-          )}
-          {courses.data?.data.length === 0 && (
+          {courses.data.length === 0 && (
             <div className="rounded-xl border border-border bg-card p-10 text-center text-muted-foreground">
               No courses found. Try clearing filters.
             </div>
           )}
-          {courses.data && courses.data.data.length > 0 && (
+          {courses.data.length > 0 && (
             <>
               <div className="flex items-center justify-between mb-4 text-sm text-muted-foreground">
                 <p>
-                  Showing {courses.data.data.length} of{" "}
+                  Showing {courses.data.length} of{" "}
                   <span className="text-foreground font-medium">
-                    {courses.data.total ?? courses.data.meta.total}
+                    {courses.total ?? courses.meta.total}
                   </span>{" "}
                   programs
                 </p>
                 <p>
-                  Page {page} /{" "}
-                  {courses.data.last_page ?? courses.data.meta.last_page}
+                  Page {page} / {courses.last_page ?? courses.meta.last_page}
                 </p>
               </div>
 
               <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                {courses.data.data.map((c, i) => (
+                {courses.data.map((c, i) => (
                   <CourseCard key={c.id} course={c} index={i} />
                 ))}
               </div>
@@ -193,13 +202,11 @@ function Courses() {
                   <ChevronLeft className="size-4" /> Prev
                 </button>
                 <span className="px-4 text-sm text-muted-foreground">
-                  Page {page} of{" "}
-                  {courses.data.last_page ?? courses.data.meta.last_page}
+                  Page {page} of {courses.last_page ?? courses.meta.last_page}
                 </span>
                 <button
                   disabled={
-                    page >=
-                    (courses.data.last_page ?? courses.data.meta.last_page)
+                    page >= (courses.last_page ?? courses.meta.last_page)
                   }
                   onClick={() => setParam("page", page + 1)}
                   className="inline-flex items-center gap-1 px-4 h-10 rounded-lg bg-secondary border border-border text-sm disabled:opacity-40 hover:bg-muted transition"

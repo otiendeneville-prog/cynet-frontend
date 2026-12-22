@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeft,
   Award,
@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 
 import { stripHtml } from "@/lib/wp";
-import { ErrorState } from "@/components/site/Loaders";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -25,7 +24,6 @@ import {
   RegistrationModal,
   useRegistration,
 } from "@/components/site/UserRegistration";
-import { useCourse } from "@/hooks/use-courses";
 import { FactCard } from "@/components/site/CourseDetail/FactCard";
 import { Bullet } from "@/components/site/CourseDetail/Bullet";
 import { Section } from "@/components/site/CourseDetail/Section";
@@ -47,71 +45,58 @@ const splitLines = (v: Maybe<string | string[]>): string[] =>
     .filter(Boolean);
 
 export const Route = createFileRoute("/course/$slug")({
-  head: async ({ params }) => {
-    try {
-      const course = await api.getCourse(params.slug);
-
-      const seoTitle =
-        course.seo_title ||
-        `${course.title} | Cynet East Africa Consultancy Institute`;
-      console.log("The seo title is: ", course.seo_description);
-      const seoDescription =
-        course.seo_description ||
-        (course.excerpt ? stripHtml(course.excerpt) : "");
-
-      const canonicalUrl =
-        course.seo_canonical || `${SITE_URL}/course/${params.slug}`;
-
+  loader: ({ params }) => api.getCourse(params.slug),
+  head: ({ loaderData, params }) => {
+    const course = loaderData;
+    if (!course) {
       return {
         meta: [
-          { title: seoTitle },
-          { name: "description", content: seoDescription },
-          {
-            name: "robots",
-            content: course.seo_robots_noindex
-              ? "noindex, nofollow"
-              : "index, follow",
-          },
-          { property: "og:title", content: course.og_title || seoTitle },
-          { property: "og:description", content: seoDescription },
-          { property: "og:type", content: "article" },
-          { name: "twitter:title", content: course.og_title },
-          { name: "twitter:description", content: seoDescription },
-          ...(course.featured_image
-            ? [{ property: "og:image", content: course.featured_image }]
-            : []),
-        ],
-        links: [{ rel: "canonical", href: canonicalUrl }],
-      };
-    } catch (error) {
-      console.error("Failed to load SEO data:", error);
-      return {
-        meta: [
-          { title: "Course Details | Cynet East Africa Consultancy Institute" },
+          { title: "Course Not Found | Cynet East Africa Consultancy" },
+          { name: "robots", content: "noindex, nofollow" },
         ],
       };
     }
+
+    const seoTitle =
+      course.seo_title ||
+      `${course.title} | Cynet East Africa Consultancy Institute`;
+    const seoDescription =
+      course.seo_description ||
+      (course.excerpt ? stripHtml(course.excerpt) : "");
+    const canonicalUrl =
+      course.seo_canonical || `${SITE_URL}/course/${params.slug}`;
+
+    return {
+      meta: [
+        { title: seoTitle },
+        { name: "description", content: seoDescription },
+        {
+          name: "robots",
+          content: course.seo_robots_noindex
+            ? "noindex, nofollow"
+            : "index, follow",
+        },
+        { property: "og:title", content: course.og_title || seoTitle },
+        {
+          property: "og:description",
+          content: course.og_description || seoDescription,
+        },
+        { property: "og:type", content: "article" },
+        { name: "twitter:title", content: course.og_title || seoTitle },
+        { name: "twitter:description", content: seoDescription },
+        ...(course.featured_image
+          ? [{ property: "og:image", content: course.featured_image }]
+          : []),
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl }],
+    };
   },
   component: CourseDetail,
 });
 
 function CourseDetail() {
-  const { slug = "" } = useParams({ from: "/course/$slug" });
   const reg = useRegistration();
-  const { data: course, isLoading, isError } = useCourse(slug);
-
-  if (isLoading) {
-    return (
-      <div className="container mx-auto max-w-6xl space-y-6 px-4 py-12">
-        <div className="h-6 w-32 animate-pulse rounded bg-muted" />
-        <div className="h-12 w-3/4 animate-pulse rounded bg-muted" />
-        <div className="h-64 w-full animate-pulse rounded-xl bg-muted" />
-        <div className="h-40 w-full animate-pulse rounded-xl bg-muted" />
-      </div>
-    );
-  }
-
-  if (isError) return <ErrorState />;
+  const course = Route.useLoaderData();
 
   if (!course) {
     return (
