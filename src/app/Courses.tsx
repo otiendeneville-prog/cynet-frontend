@@ -5,6 +5,7 @@ import { z } from "zod";
 import { api } from "@/lib/api-client";
 import { CourseCard } from "@/components/site/CourseCard";
 import { cn } from "@/lib/utils";
+import { absoluteUrl } from "@/lib/site-config";
 
 const searchSchema = z.object({
   category: z.number().optional(),
@@ -14,7 +15,15 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/Courses")({
   head: () => ({
-    meta: [{ title: "Courses | Cynet East Africa" }],
+    meta: [
+      { title: "Courses | Cynet East Africa" },
+      {
+        name: "description",
+        content:
+          "Browse professional training courses in Nairobi and online from Cynet East Africa.",
+      },
+    ],
+    links: [{ rel: "canonical", href: absoluteUrl("/courses") }],
   }),
   validateSearch: searchSchema,
   loaderDeps: ({ search }) => ({

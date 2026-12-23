@@ -56,14 +56,12 @@ function BestPatner() {
           </div>
 
           <div className="lg:col-span-2">
-            <a
-              href="courses?page=1&q=/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/Courses"
               className="inline-flex items-center gap-2 px-5 h-12 rounded-lg bg-primary text-primary-foreground hover:text-amber-50 font-medium shadow-glow"
             >
               Start Learning, Choose a course
-            </a>
+            </Link>
           </div>
           <div></div>
         </div>

@@ -278,6 +278,12 @@ const stripHtml = (value?: string) =>
         .trim()
     : "";
 
+const secureOfficialUrls = (value?: string | null) =>
+  value?.replace(
+    /http:\/\/(?:www\.)?cyneteastafrica\.com/gi,
+    "https://www.cyneteastafrica.com",
+  ) ?? value;
+
 const mapCourse = (item: WPCourseItem): Course => {
   const media = item._embedded?.["wp:featuredmedia"]?.[0];
   const featured_image =
@@ -307,8 +313,8 @@ const mapCourse = (item: WPCourseItem): Course => {
     slug: item.slug,
     title: item.title.rendered,
     excerpt,
-    content: item.content?.rendered,
-    featured_image: featured_image,
+    content: secureOfficialUrls(item.content?.rendered),
+    featured_image: secureOfficialUrls(featured_image) ?? null,
     price: 0,
     duration: null,
     categories,

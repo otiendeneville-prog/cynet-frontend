@@ -57,15 +57,18 @@ export const Route = createFileRoute("/course/$slug")({
       };
     }
 
-    const seoTitle =
-      course.seo_title ||
-      `${course.title} | Cynet East Africa Consultancy Institute`;
+    const courseTitle = stripHtml(course.title)
+      .replace(/\s*\|\s*(?:Kenya|Cynet East Africa.*)$/i, "")
+      .replace(/\s*[-–—]\s*Kenya$/i, "")
+      .replace(/\s*\|\s*/g, " | ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const seoTitle = `${courseTitle} | Kenya — Cynet East Africa`;
     const seoDescription =
       course.seo_description ||
       (course.excerpt ? stripHtml(course.excerpt) : "");
 
-    const canonicalUrl =
-      course.seo_canonical || `${SITE_URL}/course/${params.slug}`;
+    const canonicalUrl = `${SITE_URL}/course/${params.slug}`;
 
     return {
       meta: [

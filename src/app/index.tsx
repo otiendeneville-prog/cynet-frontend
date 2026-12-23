@@ -7,6 +7,8 @@ import ClientCarousel from "@/components/site/ClientCarousel";
 import Testimonials from "@/components/site/Testimonial";
 import BestPatner from "@/components/site/BestPatner";
 import OurServices from "@/components/site/OurServices";
+import { api } from "@/lib/api-client";
+import { absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
   head: async () => {
@@ -24,10 +26,14 @@ export const Route = createFileRoute("/")({
           { property: "og:title", content: title },
           { property: "og:description", content: description },
         ],
+        links: [{ rel: "canonical", href: absoluteUrl("/") }],
       };
     } catch (error) {
       console.error("Failed to load homepage SEO data:", error);
-      return { meta: [] }; // falls back to root __root.tsx defaults
+      return {
+        meta: [],
+        links: [{ rel: "canonical", href: absoluteUrl("/") }],
+      };
     }
   },
   loader: async () => {

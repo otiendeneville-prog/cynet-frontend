@@ -31,16 +31,12 @@ import {
 import { cn } from "@/lib/utils";
 import { absoluteUrl } from "@/lib/site-config";
 import OurServicesComponents from "./OurServices";
-import { GoogleAnalytics, useGoogleAnalytics } from "tanstack-router-ga4";
-import { SiteHeader } from "./sideHeader";
 
 type Item = {
   title: string;
   description: string;
   icon: React.ComponentType<{ className?: string }>;
   href: string;
-  onClick?: () => void;
-
 };
 
 const courses: Item[] = [
@@ -48,39 +44,39 @@ const courses: Item[] = [
     title: "Governance & Leadership",
     description: "Lead teams with confidence and clarity.",
     icon: Users,
-    href: "/Courses?category=27&q=&page=1",
+    href: "/Courses?category=27",
   },
   {
     title: "Accounting & Finance",
     description: "Budgeting to advanced financial analysis.",
     icon: Wallet,
-    href: "/Courses?category=57&q=&page=1",
+    href: "/Courses?category=57",
   },
   {
     title: "Project Management",
     description: "PMP, Agile, and modern delivery.",
     icon: ChartBar,
-    href: "/Courses?category=51&q=&page=11",
+    href: "/Courses?category=51",
   },
   {
     title: "Data Analysis & Management",
     description: "Turn data into decisions.",
     icon: LayoutGrid,
-    href: "/Courses?category=55&q=&page=1",
+    href: "/Courses?category=55",
   },
   {
     title: "Monitoring & Evaluation Training",
     description:
       "Build skills to track, assess, and improve program performance with industry-recognized M&E frameworks.",
     icon: BarChart2,
-    href: "/Courses?category=53&q=&page=1",
+    href: "/Courses?category=53",
   },
   {
     title: "Procurement & Logistics Courses",
     description:
       "Master supply chain management, procurement ethics, and logistics frameworks for operational excellence.",
     icon: Package,
-    href: "/Courses?category=60&q=&page=1",
+    href: "/Courses?category=60",
   },
 ];
 const formats: Item[] = [
@@ -233,16 +229,13 @@ function MenuGrid({
   feature,
 }: {
   items: Item[];
-  feature?: {
-    title: string; description: string; href: string; onClick?: () => void;
-  };
+  feature?: { title: string; description: string; href: string };
 }) {
   return (
     <div className="grid gap-3 p-4 md:w-[640px] lg:w-[760px] md:grid-cols-[1fr_1.4fr]">
       {feature && (
         <Link
           to={feature.href}
-          onClick={feature.onClick}
           className="relative flex h-full flex-col justify-end overflow-hidden rounded-lg bg-gradient-primary p-6 text-primary-foreground no-underline shadow-glow transition-transform hover:-translate-y-0.5"
         >
           <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_top_right,white,transparent_60%)]" />
@@ -282,17 +275,11 @@ function MenuGrid({
 }
 
 export function MegaMenu() {
-  const { event } = useGoogleAnalytics();
   return (
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <Link to="/" onClick={() =>
-            event("home_clicked", {
-              location: "siteHeader",
-              destination: "/",
-            })
-          }>Home</Link>
+          <Link to="/">Home</Link>
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
@@ -304,11 +291,6 @@ export function MegaMenu() {
                 description:
                   "Hundreds of courses across every business discipline.",
                 href: "/courses",
-                onClick: () => event("courses_clicked", {
-                  location: "courses",
-                  destinations: "/courses",
-                })
-
               }}
             />
           </NavigationMenuContent>
@@ -317,10 +299,6 @@ export function MegaMenu() {
           <NavigationMenuLink asChild>
             <Link
               to="/courses"
-              onClick={() => event("courses_clicked", {
-                location: "courses",
-                destinations: "/courses",
-              })}
               className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-foreground hover:text-primary"
             >
               <Search className="h-4 w-4" /> Course Finder
@@ -338,12 +316,6 @@ export function MegaMenu() {
                 description:
                   "Custom corporate training built around your strategy.",
                 href: "/contact",
-                onClick: () => event("organization_clicked",
-                  {
-                    location: "siteHeader",
-                    destinations: "/contact",
-                  }
-                )
               }}
             />
           </NavigationMenuContent>
@@ -358,11 +330,6 @@ export function MegaMenu() {
                 title: "Learn the way that fits",
                 description: "On-site, virtual, classroom, or self-paced.",
                 href: "/courses",
-                onClick: () => event("courses_clicked", {
-                  location: "siteHeader",
-                  destinations: "/courses",
-                })
-
               }}
             />
           </NavigationMenuContent>
@@ -377,10 +344,6 @@ export function MegaMenu() {
                 description:
                   "Deliver high-quality, reliable, and timely supply solutions that empower organizations to operate efficiently and focus on their core objectives..",
                 href: "/services",
-                onClick: () => event("services_clicked", {
-                  location: "sitHeader",
-                  destinations: "/services",
-                })
               }}
             />
           </NavigationMenuContent>
@@ -395,10 +358,6 @@ export function MegaMenu() {
                 description:
                   "Deliver high-quality, reliable, and timely supply solutions that empower organizations to operate efficiently and focus on their core objectives..",
                 href: "/contact",
-                onClick: () => event("contact_clicked", {
-                  location: "siteHeader",
-                  destination: "/contact",
-                }),
               }}
             />
           </NavigationMenuContent>

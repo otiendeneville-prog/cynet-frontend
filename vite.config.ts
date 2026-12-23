@@ -60,7 +60,7 @@ export default defineConfig(async () => {
         router: { routesDirectory: 'app' },
       }),
       sitemap({
-        hostname: 'https://cyneteastafrica.com',
+        hostname: 'https://www.cyneteastafrica.com',
         outDir: 'dist/client',
         dynamicRoutes: [
           '/',
