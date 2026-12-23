@@ -185,10 +185,13 @@ const defaultFeaturedCourses: Course[] = [
     excerpt:
       "Build strong M&E skills for planning, implementation, and performance tracking in development and public sector contexts.",
     content: "",
-    featured_image: "/assets/images/course-images/Integrated-Logistics-and-Administrative-Management-Training-e1762937068881.webp",
+    featured_image:
+      "/assets/images/course-images/Integrated-Logistics-and-Administrative-Management-Training-e1762937068881.webp",
     price: 0,
     duration: "4 Days",
-    categories: [{ id: 2, slug: "monitoring-evaluation", name: "Monitoring & Evaluation" }],
+    categories: [
+      { id: 2, slug: "monitoring-evaluation", name: "Monitoring & Evaluation" },
+    ],
     published_at: null,
     seo_title: "Monitoring & Evaluation Training",
     seo_description:
@@ -206,10 +209,13 @@ const defaultFeaturedCourses: Course[] = [
     excerpt:
       "Strengthen your project planning, execution, and risk management capability with modern project leadership tools.",
     content: "",
-    featured_image: "/assets/images/course-images/Urban-Climate-Adaptation-Strategies-Training-e1765442033536-1.webp",
+    featured_image:
+      "/assets/images/course-images/Urban-Climate-Adaptation-Strategies-Training-e1765442033536-1.webp",
     price: 0,
     duration: "5 Days",
-    categories: [{ id: 3, slug: "project-management", name: "Project Management" }],
+    categories: [
+      { id: 3, slug: "project-management", name: "Project Management" },
+    ],
     published_at: null,
     seo_title: "Project Management Training",
     seo_description:
@@ -227,10 +233,13 @@ const defaultFeaturedCourses: Course[] = [
     excerpt:
       "Develop the leadership mindset and governance competencies needed to manage teams and organizations effectively.",
     content: "",
-    featured_image: "/assets/images/course-images/5fb10e44315d6234887474-e1759149394525.webp",
+    featured_image:
+      "/assets/images/course-images/5fb10e44315d6234887474-e1759149394525.webp",
     price: 0,
     duration: "3 Days",
-    categories: [{ id: 4, slug: "governance-leadership", name: "Governance & Leadership" }],
+    categories: [
+      { id: 4, slug: "governance-leadership", name: "Governance & Leadership" },
+    ],
     published_at: null,
     seo_title: "Leadership & Governance",
     seo_description:
@@ -262,9 +271,11 @@ type CourseRegistrationInput = {
 const stripHtml = (value?: string) =>
   value
     ? value
-      .replace(/<[^>]*>/g, "")
-      .replace(/&nbsp;/g, " ")
-      .trim()
+        .replace(/\[(?:\/?)[A-Za-z][\w:-]*(?:\s+[^\]]*)?\]/g, " ")
+        .replace(/<[^>]*>/g, "")
+        .replace(/&nbsp;/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
     : "";
 
 const mapCourse = (item: WPCourseItem): Course => {
@@ -399,7 +410,10 @@ export const api = {
       });
       return items.map(mapCourse);
     } catch (error) {
-      console.warn("WordPress course listing is unavailable. Showing fallback course cards.", error);
+      console.warn(
+        "WordPress course listing is unavailable. Showing fallback course cards.",
+        error,
+      );
       return defaultFeaturedCourses;
     }
   },
@@ -415,12 +429,25 @@ export const api = {
         return mapCourse(items[0]);
       }
     } catch (error) {
-      console.warn(`WordPress lookup failed for "${slug}", checking fallbacks.`, error);
+      console.warn(
+        `WordPress lookup failed for "${slug}", checking fallbacks.`,
+        error,
+      );
     }
 
-    return defaultFeaturedCourses.find((course) => course.slug === slug) ?? null;
+    return (
+      defaultFeaturedCourses.find((course) => course.slug === slug) ?? null
+    );
   },
 
+  getHeroSection: async () => {
+    try {
+      return await get<HeroSection>("/hero-section");
+    } catch (error) {
+      console.warn("Hero endpoint unavailable, using fallback content.", error);
+      return defaultHeroSection;
+    }
+  },
 
   listCategories: async () => {
     const items = await get<WPCategoryItem[]>("/course_category", {
@@ -437,11 +464,11 @@ export const api = {
     const page = items[0];
     return page
       ? {
-        id: page.id,
-        slug: page.slug,
-        title: page.title.rendered,
-        content: page.content.rendered,
-      }
+          id: page.id,
+          slug: page.slug,
+          title: page.title.rendered,
+          content: page.content.rendered,
+        }
       : null;
   },
 

@@ -11,8 +11,8 @@ import OurServices from "@/components/site/OurServices";
 export const Route = createFileRoute("/")({
   head: async () => {
     try {
-
-      const title = "Cynet East Africa — Empowering Professionals Through Expert Training & Consultancy";
+      const title =
+        "Cynet East Africa — Empowering Professionals Through Expert Training & Consultancy";
 
       const description =
         "At Cynet East Africa, we specialize in providing high-impact training, research, and consultancy services to individuals and organizations across various industries.";
@@ -30,16 +30,29 @@ export const Route = createFileRoute("/")({
       return { meta: [] }; // falls back to root __root.tsx defaults
     }
   },
+  loader: async () => {
+    const [categories, courses] = await Promise.all([
+      api.listCategories().catch((error) => {
+        console.warn("Failed to load homepage categories:", error);
+        return [];
+      }),
+      api.listCourses({ page: 1 }),
+    ]);
+
+    return { categories, courses };
+  },
   component: Home,
 });
 
 function Home() {
+  const { categories, courses } = Route.useLoaderData();
+
   return (
     <div>
       <HeroSection />
-      <CategoriesSection />
+      <CategoriesSection categories={categories} />
       <OurServices />
-      <FeaturedCourses />
+      <FeaturedCourses courses={courses} />
       <ClientCarousel />
       {/* <CompanyDetails /> */}
       <Testimonials />

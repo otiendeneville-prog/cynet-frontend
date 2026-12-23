@@ -58,7 +58,7 @@ const feedback = [
   },
   {
     id: "7",
-    content: "Very relevant and Iformative training sessions",
+    content: "Very relevant and informative training sessions",
     name: "Benedict Ataro",
     title: "2 years",
     img: "B",

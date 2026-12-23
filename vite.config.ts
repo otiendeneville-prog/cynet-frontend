@@ -65,6 +65,7 @@ export default defineConfig(async () => {
         dynamicRoutes: [
           '/',
           '/courses',
+          '/Calendar',
           '/about',
           '/our-gallery',
           '/accreditation',

@@ -6,7 +6,14 @@ import { Calendar as CalIcon } from "lucide-react";
 
 export const Route = createFileRoute("/Calendar")({
   head: () => ({
-    meta: [{ title: "Calendar | Bluestron Institute" }],
+    meta: [
+      { title: "Training Calendar 2026 | Cynet East Africa" },
+      {
+        name: "description",
+        content:
+          "Explore Cynet East Africa's 2026 professional training calendar, with upcoming courses in Nairobi and online.",
+      },
+    ],
   }),
   component: Calendar,
 });

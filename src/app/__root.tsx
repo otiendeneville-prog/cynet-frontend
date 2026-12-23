@@ -13,8 +13,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { FloatingWhatsApp } from "@digicroz/react-floating-whatsapp";
-import { Link } from "react-router-dom";
-import { GoogleAnalytics, useGoogleAnalytics } from 'tanstack-router-ga4'
+import { GoogleAnalytics, useGoogleAnalytics } from "tanstack-router-ga4";
+import { SITE_URL } from "@/lib/site-config";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,43 +28,41 @@ export const Route = createRootRoute({
       { charSet: "UTF-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
       {
-        title: "Cynet East Africa Consultancy-Cynet East Africa Consultancy",
+        title: "Cynet East Africa | Professional Training & Consultancy",
       },
-
 
       {
         name: "description",
         content:
-          "NITA-approved courses delivered in Nairobi, online, or in-house at your offices. 1,000+ professionals trained since 2020.",
+          "Professional training, research, and consultancy in Nairobi and across East Africa. Explore expert-led corporate courses, online training, and in-house programs.",
       },
       { property: "og:type", content: "website" },
       {
         property: "og:title",
-        content:
-          "Empowering Professionals Through Expert Training & Consultancy",
+        content: "Cynet East Africa | Professional Training & Consultancy",
       },
       {
         property: "og:description",
-        content: ".",
+        content:
+          "Professional training, research, and consultancy in Nairobi and across East Africa.",
       },
       {
         property: "og:image",
-        content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/...",
+        content: `${SITE_URL}/assets/Logo-cynet.png`,
       },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content:
-          "Empowering Professionals Through Expert Training & Consultancy",
+        content: "Cynet East Africa | Professional Training & Consultancy",
       },
       {
         name: "twitter:description",
         content:
-          "Empowering Professionals Through Expert Training & Consultancy",
+          "Professional training, research, and consultancy in Nairobi and across East Africa.",
       },
       {
         name: "twitter:image",
-        content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/...",
+        content: `${SITE_URL}/assets/Logo-cynet.png`,
       },
 
       {
@@ -83,7 +81,7 @@ export const Route = createRootRoute({
       {
         rel: "icon",
         type: "image/png",
-        href: "/assets/favicon-cynet.png"
+        href: "/assets/favicon-cynet.png",
       },
       {
         rel: "stylesheet",
@@ -118,10 +116,12 @@ function RootLayout() {
               <Sonner />
             </TooltipProvider>
             <FloatingWhatsApp
-              onClick={() => event.event("whatsapp_clicked", {
-                location: "__root",
-                destination: "FloatingWhatsApp",
-              })}
+              onClick={() =>
+                event.event("whatsapp_clicked", {
+                  location: "__root",
+                  destination: "FloatingWhatsApp",
+                })
+              }
               phoneNumber="254792972525"
               accountName="Cynet East Africa Consultancy"
               avatar="/assets/Logo-cynet.png"

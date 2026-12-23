@@ -189,12 +189,14 @@ export const wp = {
 
 export const stripHtml = (html: string) =>
   html
+    .replace(/\[(?:\/?)[A-Za-z][\w:-]*(?:\s+[^\]]*)?\]/g, " ")
     .replace(/<[^>]*>/g, "")
     .replace(/&nbsp;/g, " ")
     .replace(/&amp;/g, "&")
     .replace(/&hellip;/g, "…")
     .replace(/&#8217;/g, "'")
     .replace(/&#8211;/g, "–")
+    .replace(/\s+/g, " ")
     .trim();
 
 export const featuredImage = (course: WPCourse): string | null => {

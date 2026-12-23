@@ -1,10 +1,8 @@
-import { useCategories } from "@/hooks/use-courses";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
+import type { Category } from "@/lib/api-client";
 
-function CategoriesSection() {
-  const categories = useCategories();
-
+function CategoriesSection({ categories }: { categories: Category[] }) {
   return (
     <section className="border-t border-border bg-card/40">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
@@ -20,22 +18,12 @@ function CategoriesSection() {
             governance, and more.
           </p>
         </div>
-        {categories.isLoading && (
+        {categories.length > 0 && (
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {Array.from({ length: 9 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-20 rounded-xl bg-neutral-200 animate-pulse"
-              />
-            ))}
-          </div>
-        )}
-        {categories.data && (
-          <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {categories.data.map((c) => (
+            {categories.map((c) => (
               <Link
                 key={c.id}
-                to={`/courses?category=${c.id}`}
+                to={`/category/${c.slug}`}
                 className="group flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:border-primary/40transition"
               >
                 <div className="size-11 rounded-lg bg-primary/10 text-primary grid place-items-center shrink-0">

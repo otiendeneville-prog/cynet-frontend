@@ -10,7 +10,6 @@ function HeroSection() {
     { value: "11+", label: "Years of Experience" },
   ];
 
-
   interface ClientLogo {
     name: string;
     logo: string;
@@ -20,7 +19,7 @@ function HeroSection() {
     return (
       <div className="mt-16 overflow-hidden">
         <p className="text-center text-xs uppercase tracking-wide text-muted-foreground mb-6">
-          Trusted by leading organizations accross Africa
+          Trusted by leading organizations across Africa
         </p>
         <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           <div className="flex w-max animate-marquee gap-6 motion-reduce:animate-none">
@@ -59,17 +58,12 @@ function HeroSection() {
         <div>
           <button className="">
             <span>
-
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/30 text-primary text-xs font-medium">
-                <Sparkles className="size-3" />{" "}
-                Professional Training Excellence
+                <Sparkles className="size-3" /> Professional Training Excellence
               </span>
             </span>
-
           </button>
         </div>
-
-
         {/* {isLoading ? (
           <div className="mt-5 space-y-3">
             <div className="h-12 w-full max-w-3xl rounded-md bg-muted animate-pulse" />
@@ -115,12 +109,15 @@ function HeroSection() {
             </Link>
           </div>
         )} */}
-        <div className="justify-center align-middle content-center"
-        >
+        <div className="justify-center align-middle content-center">
           <div className="justify-center align-center content-center">
-            <h1 className="mt-5 text-4xl sm:text-5xl text-primary lg:text-6xl font-bold leading-[1.05] max-w-4xl">Empowering Professionals Through Expert Training & Consultancy</h1>
+            <h1 className="mt-5 text-4xl sm:text-5xl text-primary lg:text-6xl font-bold leading-[1.05] max-w-4xl">
+              Empowering Professionals Through Expert Training & Consultancy
+            </h1>
             <p className="mt-6 text-base lg:text-lg text-muted-foreground max-w-2xl">
-              At Cynet East Africa, we specialize in providing high-impact training, research, and consultancy services to individuals and organizations across various industries.
+              At Cynet East Africa, we specialize in providing high-impact
+              training, research, and consultancy services to individuals and
+              organizations across various industries.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -131,14 +128,13 @@ function HeroSection() {
                 {"View Courses"}
               </Link>
               <Link
-                to=""
+                to="/Calendar"
                 className="inline-flex items-center gap-2 px-5 h-12 rounded-lg bg-secondary border border-border font-medium hover:bg-muted transition"
               >
                 <Calendar className="size-4" />
                 View 2026 calendar
               </Link>
             </div>
-
           </div>
         </div>
         <Link

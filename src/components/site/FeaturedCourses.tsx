@@ -1,13 +1,9 @@
-import { useCourses } from "@/hooks/use-courses";
 import { Link } from "@tanstack/react-router";
 import { ArrowRightCircle } from "lucide-react";
-import { CardGridSkeleton, ErrorState } from "./Loaders";
 import { CourseCard } from "./CourseCard";
-function FeaturedCourses() {
+import type { Course } from "@/lib/api-client";
 
-  const courses = useCourses({ page: 1 });
-
-
+function FeaturedCourses({ courses }: { courses: Course[] }) {
   return (
     <section className="max-w-7xl mx-auto px-5 lg:px-8 pb-16 lg:pb-24">
       <div className="flex items-end justify-between mb-8">
@@ -27,13 +23,9 @@ function FeaturedCourses() {
         </Link>
       </div>
 
-      {courses.isLoading && <CardGridSkeleton />}
-      {courses.isError && (
-        <ErrorState message={(courses.error as Error).message} />
-      )}
-      {courses.data && (
+      {courses.length > 0 && (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {courses?.data?.slice(0, 6).map((c, i) => (
+          {courses.slice(0, 6).map((c, i) => (
             <CourseCard key={c.id} course={c} index={i} />
           ))}
         </div>

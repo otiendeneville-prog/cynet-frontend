@@ -2,16 +2,11 @@ import { Mail, MapPin, Phone, Users, MessageCircle } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { email } from "zod";
 
-
-
 const quickLinks = [
   { to: "/about", label: "About Us" },
   { to: "/our-clients", label: "Our Clients" },
-  { to: "/portfolio", label: "Portfolio" },
-  {
-    to: "https://cyneteastafrica.com/training-calendar-2026/",
-    label: "Training Calendar",
-  },
+  { to: "/our-gallery", label: "Our Gallery" },
+  { to: "/Calendar", label: "Training Calendar" },
   { to: "/contact", label: "Contact Us" },
 ];
 
@@ -25,7 +20,6 @@ const categories = [
 export function Footer() {
   return (
     <>
-
       <footer className="border-t-4 bg-[#0b1d36] border-primary bg-card">
         <div className="max-w-7xl mx-auto px-5 lg:px-8 py-12 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_0.9fr_0.9fr_1.2fr]">
           <div>
