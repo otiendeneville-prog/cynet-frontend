@@ -7,7 +7,6 @@ import ClientCarousel from "@/components/site/ClientCarousel";
 import Testimonials from "@/components/site/Testimonial";
 import BestPatner from "@/components/site/BestPatner";
 import OurServices from "@/components/site/OurServices";
-import { api } from "@/lib/api-client";
 import { absoluteUrl } from "@/lib/site-config";
 
 export const Route = createFileRoute("/")({
@@ -36,47 +35,16 @@ export const Route = createFileRoute("/")({
       };
     }
   },
-  loader: async () => {
-    const [categories, courses] = await Promise.all([
-      api.listCategories().catch((error) => {
-        console.warn("Failed to load homepage categories:", error);
-        return [];
-      }),
-      api.listCourses({ page: 1 }),
-    ]);
-
-    return { categories, courses };
-  },
-  pendingMs: 100,
-  pendingMinMs: 300,
-  pendingComponent: HomePending,
   component: Home,
 });
 
-function HomePending() {
-  return (
-    <div>
-      <HeroSection />
-      <CategoriesSection categories={[]} isLoading />
-      <OurServices />
-      <FeaturedCourses courses={[]} isLoading />
-      <ClientCarousel />
-      {/* <CompanyDetails /> */}
-      <Testimonials />
-      <BestPatner />
-    </div>
-  );
-}
-
 function Home() {
-  const { categories, courses } = Route.useLoaderData();
-
   return (
     <div>
       <HeroSection />
-      <CategoriesSection categories={categories} />
+      <CategoriesSection />
       <OurServices />
-      <FeaturedCourses courses={courses} />
+      <FeaturedCourses />
       <ClientCarousel />
       {/* <CompanyDetails /> */}
       <Testimonials />

@@ -1,20 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRightCircle } from "lucide-react";
 import { CourseCard } from "./CourseCard";
-import type { Course } from "@/lib/api-client";
 import { CardGridSkeleton } from "./Loaders";
+import { useCourses } from "@/hooks/use-courses";
 
-function FeaturedCourses({
-  courses,
-  isLoading = false,
-}: {
-  courses: Course[];
-  isLoading?: boolean;
-}) {
+function FeaturedCourses() {
+  const courses = useCourses({ page: 1 });
+
   return (
     <section
       className="max-w-7xl mx-auto px-5 lg:px-8 pb-16 lg:pb-24"
-      aria-busy={isLoading}
+      aria-busy={courses.isPending}
     >
       <div className="flex items-end justify-between mb-8">
         <div>
@@ -33,18 +29,23 @@ function FeaturedCourses({
         </Link>
       </div>
 
-      {isLoading ? (
+      {courses.isPending ? (
         <div aria-label="Loading featured courses" role="status">
           <span className="sr-only">Loading featured courses</span>
           <div aria-hidden="true">
             <CardGridSkeleton count={6} />
           </div>
         </div>
-      ) : courses.length > 0 ? (
+      ) : courses.data && courses.data.length > 0 ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {courses.slice(0, 6).map((c, i) => (
+          {courses.data.slice(0, 6).map((c, i) => (
             <CourseCard key={c.id} course={c} index={i} />
           ))}
+        </div>
+      ) : courses.isError ? (
+        <div className="rounded-xl border border-border bg-card p-6 text-sm text-muted-foreground">
+          Featured courses are temporarily unavailable. Please try again
+          shortly.
         </div>
       ) : null}
     </section>

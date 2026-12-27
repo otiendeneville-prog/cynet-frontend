@@ -4,6 +4,7 @@ import { email } from "zod";
 import { WP_REST_BASE } from "@/lib/site-config";
 
 const WP_BASE = WP_REST_BASE;
+const API_TIMEOUT_MS = 7000;
 
 interface WPEmbeddedMedia {
   source_url?: string;
@@ -358,7 +359,10 @@ async function get<T>(
 
   const url = query ? `${WP_BASE}${path}?${query}` : `${WP_BASE}${path}`;
 
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  const res = await fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
+  });
   if (!res.ok) {
     throw new Error(`API request failed: ${res.status} ${path}`);
   }
@@ -387,7 +391,10 @@ async function getWithTotal<T>(
 
   const url = query ? `${WP_BASE}${path}?${query}` : `${WP_BASE}${path}`;
 
-  const res = await fetch(url, { headers: { Accept: "application/json" } });
+  const res = await fetch(url, {
+    headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
+  });
   if (!res.ok) {
     throw new Error(`API request failed: ${res.status} ${path}`);
   }

@@ -7,6 +7,8 @@ export function useCourses(
   return useQuery({
     queryKey: ["courses", params],
     queryFn: () => api.listCourses(params),
+    staleTime: 5 * 60 * 1000,
+    retry: false,
   });
 }
 
@@ -23,6 +25,7 @@ export function useCategories() {
     queryKey: ["categories"],
     queryFn: api.listCategories,
     staleTime: 1000 * 60 * 30,
+    retry: false,
   });
 }
 

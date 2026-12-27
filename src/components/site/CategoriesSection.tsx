@@ -1,18 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
-import type { Category } from "@/lib/api-client";
+import { useCategories } from "@/hooks/use-courses";
+import { ErrorState } from "./Loaders";
 
-function CategoriesSection({
-  categories,
-  isLoading = false,
-}: {
-  categories: Category[];
-  isLoading?: boolean;
-}) {
+function CategoriesSection() {
+  const categories = useCategories();
+
   return (
     <section
       className="border-t border-border bg-card/40"
-      aria-busy={isLoading}
+      aria-busy={categories.isPending}
     >
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
         <div className="max-w-2xl">
@@ -27,7 +24,7 @@ function CategoriesSection({
             governance, and more.
           </p>
         </div>
-        {isLoading ? (
+        {categories.isPending ? (
           <div aria-label="Loading categories" role="status">
             <span className="sr-only">Loading categories</span>
             <div
@@ -50,9 +47,13 @@ function CategoriesSection({
               ))}
             </div>
           </div>
-        ) : categories.length > 0 ? (
+        ) : categories.isError ? (
+          <div className="mt-8">
+            <ErrorState message="Course categories are temporarily unavailable." />
+          </div>
+        ) : categories.data && categories.data.length > 0 ? (
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {categories.map((c) => (
+            {categories.data.map((c) => (
               <Link
                 key={c.id}
                 to={`/category/${c.slug}`}
