@@ -47,8 +47,26 @@ export const Route = createFileRoute("/")({
 
     return { categories, courses };
   },
+  pendingMs: 100,
+  pendingMinMs: 300,
+  pendingComponent: HomePending,
   component: Home,
 });
+
+function HomePending() {
+  return (
+    <div>
+      <HeroSection />
+      <CategoriesSection categories={[]} isLoading />
+      <OurServices />
+      <FeaturedCourses courses={[]} isLoading />
+      <ClientCarousel />
+      {/* <CompanyDetails /> */}
+      <Testimonials />
+      <BestPatner />
+    </div>
+  );
+}
 
 function Home() {
   const { categories, courses } = Route.useLoaderData();

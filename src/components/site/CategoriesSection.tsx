@@ -2,9 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen } from "lucide-react";
 import type { Category } from "@/lib/api-client";
 
-function CategoriesSection({ categories }: { categories: Category[] }) {
+function CategoriesSection({
+  categories,
+  isLoading = false,
+}: {
+  categories: Category[];
+  isLoading?: boolean;
+}) {
   return (
-    <section className="border-t border-border bg-card/40">
+    <section
+      className="border-t border-border bg-card/40"
+      aria-busy={isLoading}
+    >
       <div className="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
@@ -18,7 +27,30 @@ function CategoriesSection({ categories }: { categories: Category[] }) {
             governance, and more.
           </p>
         </div>
-        {categories.length > 0 && (
+        {isLoading ? (
+          <div aria-label="Loading categories" role="status">
+            <span className="sr-only">Loading categories</span>
+            <div
+              className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3"
+              aria-hidden="true"
+            >
+              {Array.from({ length: 9 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="h-20 animate-pulse rounded-xl border border-border bg-card"
+                >
+                  <div className="flex h-full items-center gap-4 p-4">
+                    <div className="size-11 shrink-0 animate-pulse rounded-lg bg-muted" />
+                    <div className="flex-1 space-y-2">
+                      <div className="h-3 w-3/4 animate-pulse rounded bg-muted" />
+                      <div className="h-2 w-1/3 animate-pulse rounded bg-muted" />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : categories.length > 0 ? (
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {categories.map((c) => (
               <Link
@@ -41,7 +73,7 @@ function CategoriesSection({ categories }: { categories: Category[] }) {
               </Link>
             ))}
           </div>
-        )}
+        ) : null}
       </div>
     </section>
   );
