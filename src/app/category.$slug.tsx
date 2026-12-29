@@ -7,6 +7,7 @@ import { Section } from "@/components/site/CourseDetail/Section";
 import { stripHtml } from "@/lib/wp";
 import { api } from "@/lib/api-client";
 import { absoluteUrl } from "@/lib/site-config";
+import Testimonials from "@/components/site/Testimonial";
 
 const intakes = [
   { date: "14 Sep", mode: "Nairobi" },
@@ -14,13 +15,14 @@ const intakes = [
   { date: "9 Nov", mode: "Mombasa" },
 ];
 
-const testimonial = {
-  quote:
-    "The hands-on exercises made it immediately useful in our county reporting.",
-  name: "Jane Doe",
-  role: "M&E Officer",
-  organisation: "County Government",
-};
+// const testimonial = {
+//   quote:
+//     "The hands-on exercises made it immediately useful in our county reporting.",
+//   name: "Jane Doe",
+//   role: "M&E Officer",
+//   organisation: "County Government",
+// };
+
 
 export const Route = createFileRoute("/category/$slug")({
   loader: ({ params }) => api.getCategoryCourses(params.slug),
@@ -190,16 +192,7 @@ function CategoryPage() {
 
         {/* ============== BLOCK 4 — Testimonial ============== */}
         <Section id="testimonial" eyebrow="Testimonials" title="">
-          <div className="rounded-2xl border bg-card p-6 md:p-8">
-            <Quote className="h-6 w-6 text-primary" />
-            <p className="mt-4 text-lg font-medium leading-relaxed">
-              "{testimonial.quote}"
-            </p>
-            <p className="mt-4 text-sm text-muted-foreground">
-              — {testimonial.name}, {testimonial.role},{" "}
-              {testimonial.organisation}
-            </p>
-          </div>
+          <Testimonials />
         </Section>
 
         <Separator />
