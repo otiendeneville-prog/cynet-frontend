@@ -16,6 +16,8 @@ import { FloatingWhatsApp } from "@digicroz/react-floating-whatsapp";
 import { GoogleAnalytics, useGoogleAnalytics } from "tanstack-router-ga4";
 import { SITE_URL } from "@/lib/site-config";
 import NavigationProgress from "@/components/site/top-nav/navigation-progress";
+import TopNav from "@/components/site/topNav";
+import { api } from "@/lib/api-client";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -24,6 +26,14 @@ const queryClient = new QueryClient({
 });
 
 export const Route = createRootRoute({
+  loader: async () => {
+    const [categories, courses] = await Promise.all([
+      api.listCategories().catch(() => []),
+      api.listCourses().catch(() => []),
+    ]);
+    return { categories, courses };
+  },
+  staleTime: 5 * 60 * 1000,
   head: () => ({
     meta: [
       { charSet: "UTF-8" },
@@ -106,7 +116,9 @@ function RootLayout() {
         <ThemeProvider>
           <QueryClientProvider client={queryClient}>
             <TooltipProvider>
+
               <div className="min-h-screen flex flex-col bg-background text-foreground">
+                <TopNav />
                 <SiteHeader />
                 <main className="flex-1">
                   <Outlet />
