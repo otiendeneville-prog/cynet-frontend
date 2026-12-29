@@ -15,6 +15,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { FloatingWhatsApp } from "@digicroz/react-floating-whatsapp";
 import { GoogleAnalytics, useGoogleAnalytics } from "tanstack-router-ga4";
 import { SITE_URL } from "@/lib/site-config";
+import NavigationProgress from "@/components/site/top-nav/navigation-progress";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -115,6 +116,8 @@ function RootLayout() {
               <Toaster />
               <Sonner />
             </TooltipProvider>
+            <NavigationProgress />
+
             <FloatingWhatsApp
               onClick={() =>
                 event.event("whatsapp_clicked", {

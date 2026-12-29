@@ -11,6 +11,9 @@ importers:
       '@base-ui/react':
         specifier: ^1.6.0
         version: 1.6.0(@date-fns/tz@1.5.0)(@types/react@19.2.17)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@bprogress/react':
+        specifier: ^1.2.7
+        version: 1.2.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@digicroz/react-floating-whatsapp':
         specifier: ^1.0.2
         version: 1.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -179,6 +182,9 @@ importers:
       tailwind-merge:
         specifier: ^3.6.0
         version: 3.6.0
+      tanstack-router-ga4:
+        specifier: ^1.6.4
+        version: 1.6.4(@tanstack/react-router@1.170.18(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       vanilla-infinite-marquee:
         specifier: ^1.0.15
         version: 1.0.15
@@ -389,6 +395,15 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  '@bprogress/core@1.3.4':
+    resolution: {integrity: sha512-q/AqpurI/1uJzOrQROuZWixn/+ARekh+uvJGwLCP6HQ/EqAX4SkvNf618tSBxL4NysC0MwqAppb/mRw6Tzi61w==}
+
+  '@bprogress/react@1.2.7':
+    resolution: {integrity: sha512-MqJfHW+R5CQeWqyqrLxUjdBRHk24Xl63OkBLo5DMWqUqocUikRTfCIc/jtQQbPk7BRfdr5OP3Lx7YlfQ9QOZMQ==}
+    peerDependencies:
+      react: '>=18.0.0'
+      react-dom: '>=18.0.0'
 
   '@bramus/specificity@2.4.2':
     resolution: {integrity: sha512-ctxtJ/eA+t+6q2++vj5j7FYX3nRu311q1wfYH3xjlLOsczhlhxAg2FWNUXhpGvAw3BWo1xBcvOV6/YLc2r5FJw==}
@@ -3593,6 +3608,13 @@ packages:
   tailwindcss@4.3.3:
     resolution: {integrity: sha512-gOhV3P7ufE62QDGg1zVaTgCR+EtPv92k2nIhVcVKcLmxT1sUBsQGhnZj175j+MqRt4zLF7ic+sCYjfhxMxj7YQ==}
 
+  tanstack-router-ga4@1.6.4:
+    resolution: {integrity: sha512-yf6ER6GgaCDMpgMcSmj17jUUlZHBYfg4P4r6LjMtBu8BV7D/DT/hYT9g4DLYsQdD+1nI1TVVpp+95geSiMmm9w==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@tanstack/react-router': '>=1'
+      react: '>=18'
+
   tapable@2.3.3:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
     engines: {node: '>=6'}
@@ -4205,6 +4227,14 @@ snapshots:
       use-sync-external-store: 1.6.0(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.2.17
+
+  '@bprogress/core@1.3.4': {}
+
+  '@bprogress/react@1.2.7(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@bprogress/core': 1.3.4
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@bramus/specificity@2.4.2':
     dependencies:
@@ -7198,6 +7228,11 @@ snapshots:
       tailwindcss: 4.3.3
 
   tailwindcss@4.3.3: {}
+
+  tanstack-router-ga4@1.6.4(@tanstack/react-router@1.170.18(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1):
+    dependencies:
+      '@tanstack/react-router': 1.170.18(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
 
   tapable@2.3.3: {}
 
