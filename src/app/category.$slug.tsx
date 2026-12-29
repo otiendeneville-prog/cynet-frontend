@@ -98,7 +98,7 @@ function CategoryPage() {
           <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight md:text-5xl">
             {category?.name
               ? category.name.charAt(0).toUpperCase() +
-                category.name.slice(1).toLowerCase()
+              category.name.slice(1).toLowerCase()
               : ""}{" "}
             in Nairobi
           </h1>
@@ -189,7 +189,7 @@ function CategoryPage() {
         <Separator />
 
         {/* ============== BLOCK 4 — Testimonial ============== */}
-        <Section id="testimonial" eyebrow="From the field" title="">
+        <Section id="testimonial" eyebrow="Testimonials" title="">
           <div className="rounded-2xl border bg-card p-6 md:p-8">
             <Quote className="h-6 w-6 text-primary" />
             <p className="mt-4 text-lg font-medium leading-relaxed">
