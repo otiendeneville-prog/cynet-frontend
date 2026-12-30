@@ -132,7 +132,10 @@ function SearchInput() {
 
       {isDropdownVisible &&
         (searchTerm.trim().length ? (
-          <SearchResults searchTerm={searchTerm} />
+          <SearchResults
+            searchTerm={searchTerm}
+            onNavigate={() => setIsDropdownVisible(false)}
+          />
         ) : (
           <SearchSuggestions onNavigate={() => setIsDropdownVisible(false)} />
         ))}
@@ -140,7 +143,13 @@ function SearchInput() {
   );
 }
 
-function SearchResults({ searchTerm }: { searchTerm: string }) {
+function SearchResults({
+  searchTerm,
+  onNavigate,
+}: {
+  searchTerm: string;
+  onNavigate: () => void;
+}) {
   const { data: results, isLoading } = useSearchCourses(searchTerm);
 
   return (
@@ -154,20 +163,25 @@ function SearchResults({ searchTerm }: { searchTerm: string }) {
       {isLoading && (
         <p className="px-3 py-2 text-sm text-muted-foreground">Searching…</p>
       )}
-      {results && results?.map((item) => (
-        <div
-          key={item.id}
-          className="flex h-12 items-center gap-4 rounded-xl px-3 transition-all duration-150 ease-in-out hover:text-muted-foreground"
-        >
-          <SearchIcon className="size-4.5 text-neutral-500" />
-          <Link to="/course/$slug" params={{ slug: item.slug }}>
-            <span
-              className="font-open-sans text-base font-semibold"
-              dangerouslySetInnerHTML={{ __html: item.title }}
-            />
-          </Link>{" "}
-        </div>
-      ))}
+      {results &&
+        results?.map((item) => (
+          <div
+            key={item.id}
+            className="flex h-12 items-center gap-4 rounded-xl px-3 transition-all duration-150 ease-in-out hover:text-muted-foreground"
+          >
+            <SearchIcon className="size-4.5 text-neutral-500" />
+            <Link
+              to="/course/$slug"
+              params={{ slug: item.slug }}
+              onClick={onNavigate}
+            >
+              <span
+                className="font-open-sans text-base font-semibold"
+                dangerouslySetInnerHTML={{ __html: item.title }}
+              />
+            </Link>{" "}
+          </div>
+        ))}
     </div>
   );
 }
@@ -190,38 +204,36 @@ function SearchSuggestions({ onNavigate }: { onNavigate: () => void }) {
 
         <SearchDropdownLabel>Categories</SearchDropdownLabel>
 
-
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-4 overflow-y-scroll lg:overflow-hidden h-65">
           {!searchDropdownCategories
             ? Array.from({ length: 8 }).map((_, i) => (
-              <div
-                key={i}
-                className="h-25 rounded-xl border border-border bg-card p-4 flex items-start gap-3"
-              >
-                <div className="size-8 rounded-full bg-sky-100/80 animate-pulse shrink-0" />
-                <div className="flex-1 space-y-2 pt-1">
-                  <div className="h-3.5 w-4/5 rounded bg-neutral-200 animate-pulse" />
-                  <div className="h-3.5 w-3/5 rounded bg-neutral-200 animate-pulse" />
-                </div>
-              </div>
-            ))
-            : searchDropdownCategories.map((category) => (
-              <div key={category.slug}>
-                <Link
-                  to="/category/$slug"
-                  params={{ slug: category.slug } as any}
-                  onClick={onNavigate}
+                <div
+                  key={i}
+                  className="h-25 rounded-xl border border-border bg-card p-4 flex items-start gap-3"
                 >
-                  <FactCard
-                    icon={GraduationCapIcon}
-                    label={""}
-                    value={category.title}
-                  />
-                </Link>
-              </div>
-            ))}
+                  <div className="size-8 rounded-full bg-sky-100/80 animate-pulse shrink-0" />
+                  <div className="flex-1 space-y-2 pt-1">
+                    <div className="h-3.5 w-4/5 rounded bg-neutral-200 animate-pulse" />
+                    <div className="h-3.5 w-3/5 rounded bg-neutral-200 animate-pulse" />
+                  </div>
+                </div>
+              ))
+            : searchDropdownCategories.map((category) => (
+                <div key={category.slug}>
+                  <Link
+                    to="/category/$slug"
+                    params={{ slug: category.slug } as any}
+                    onClick={onNavigate}
+                  >
+                    <FactCard
+                      icon={GraduationCapIcon}
+                      label={""}
+                      value={category.title}
+                    />
+                  </Link>
+                </div>
+              ))}
         </div>
-
       </div>
     </div>
   );

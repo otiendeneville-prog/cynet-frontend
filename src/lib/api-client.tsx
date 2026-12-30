@@ -531,11 +531,19 @@ export const api = {
   },
 
   searchCourses: async (q: string) => {
-    const results = await get<{ id: number; slug: string; title: string }[]>(
-      "/search",
-      { search: q, per_page: 10, subtype: "lp_course" },
-    );
-    return results;
+    const results = await get<
+      { id: number; slug: string; title: { rendered: string } }[]
+    >("/lp_course", {
+      search: q,
+      per_page: 10,
+      _fields: "id,slug,title",
+    });
+
+    return results.map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      title: r.title.rendered,
+    }));
   },
 
   getCategoryCourses: async (slug: string) => {
